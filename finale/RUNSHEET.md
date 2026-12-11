@@ -2,10 +2,30 @@
 
 **Setup:** demo laptop, Chrome, `cnl-ps1/app/index.html`, full screen (F11), zoom 100%. No internet needed.
 **Backup:** the hosted copy at https://sangam-prototype-omega.vercel.app (needs internet; same app, fresh state per browser), then deck slides 10 and 11 (screenshots of these screens), then the recorded video on the laptop desktop and Parva's phone.
-**Keys:** `0` Why Sangam (problem and fix board, for Q&A; `←`/`→` there flips Today and With Sangam) · `1` My day · `2` Account · `3` Region · `4` Engine (backtest, recipe book, scale, pilot sizing) · `5` Partners (partner edition) · `W` Priya's phone (WhatsApp digest) · `L` receipts drawer · `S` play the signal · `D` +1 day · `R` twice reset (second press within 3 s) · `←`/`→` switch the detail-panel tabs (Recipe, Why now, Quote, Team) · `↑`/`↓` move through the list · `Esc` skip the signal, close the quote, the phone or the receipts · `Ctrl K` or `/` search (Q&A only). The same controls sit in the floating dock at the bottom: date, +1 day, Play today's signal, Phone, Receipts, Search, Reset. Changing view plays a one-second colour sweep; let it finish before the next key.
+**Keys:** `P` play the story (below) · `0` Why Sangam (problem and fix board, for Q&A; `←`/`→` there flips Today and With Sangam) · `1` My day · `2` Account · `3` Region · `4` Engine (backtest, recipe book, scale, pilot sizing) · `5` Partners (partner edition) · `W` Priya's phone (WhatsApp digest) · `L` receipts drawer · `S` play the signal · `D` +1 day · `R` twice reset (second press within 3 s) · `←`/`→` switch the detail-panel tabs (Recipe, Why now, Quote, Team) · `↑`/`↓` move through the list · `Esc` skip the signal, close the quote, the phone or the receipts · `Ctrl K` or `/` search (Q&A only). The same controls sit in the floating dock at the bottom: date, Play the story, +1 day, Play today's signal, Phone, Receipts, Search, Reset. Changing view plays a one-second colour sweep; let it finish before the next key.
 **Before the slot:** press `R` twice. My day reads a big gold **8** with "opportunities, ranked for Priya.", no Shree Infotech row, a dashed "A signal came in overnight" hint under the list, and the gold, pulsing "Play today's signal" button in the dock.
 
 Never type on stage. Every beat is a key or a click on a named row.
+
+## The one-click story (`P`)
+
+A full-screen, narrated walk through the problem and the solution on the simulated Shree Infotech account: nine scenes, about 83 seconds if left to play. Open it with `P`, the "Play the story" button in the dock, or the gold button on Why Sangam. A link that opens it directly: `index.html?story=1`.
+
+| Scene | Shows | Brief point |
+|---|---|---|
+| Problem | Five division silos; three sell to Shree Infotech, each sees only its slice | |
+| Signal | The tender for 12 school labs; three teams could each sell a piece; nobody sees the whole job | |
+| Unify | Three records stream into one account by GSTIN; 8,113 records become 2,033 accounts | 1 |
+| Detect | Smart lab ring, 2 of 5; three missing pieces scored 24.9%, 29.7%, 24.9%; combined 0.60, calibrated 69% | 2 |
+| Rank | 69% × ₹4.71 L = ₹3.24 L; tops Priya's list; the Hyderabad CCTV decoy (₹1,388) falls below the ₹2,000 floor | 2 |
+| Route | Priya owns it, Divya and Ishita co-own (60/20/20); two overlapping suggestions merge in; the 48 h clock | 3 |
+| Work | WhatsApp digest (mock); Accept; the draft bill of materials, ₹32.88 L; a receipt | 4 |
+| Prove | 1,082 accounts split into 300 with and 300 without; 81% power for +15%; Scale / Iterate / Stop | 5 |
+| Scale | 40,000 accounts flow through the engine to the same 40 reps in 24 s; end card | 4 |
+
+Controls inside the story: `→` or `PageDown` next scene (a presenter clicker works), `←` back, `Space` pause and resume, `Esc` close, click a scene name to jump. On the end card, "Open the live prototype" goes to My day (then `S` plays the signal as in beat 2).
+
+**Where it fits:** either open the demo with it (Parva narrates over it or lets the captions carry it, then Harsh goes to beat 2), or keep it as the first fallback if the live demo misbehaves: it runs offline from the same file. It costs about 80 seconds, so if it goes in, cut the same time elsewhere; it covers the ground of beats 2 to 4.
 
 | # | Do | Screen shows | Say |
 |---|---|---|---|
@@ -35,6 +55,7 @@ Never type on stage. Every beat is a key or a click on a named row.
 ## If things break
 
 - Wrong state: `R` twice, then the beat's key.
+- A live beat misbehaves and there's no time to recover: press `P` and let the story tell it, then `Esc`.
 - A key does nothing: a dialog may be open. Press `Esc`, then the key.
 - App won't open: if the venue Wi-Fi works, open https://sangam-prototype-omega.vercel.app (it starts fresh, so press `S` to begin from beat 2). Otherwise deck slides 10 and 11: "Same screens, captured from the prototype this morning."
 - Judges want to try it later: give them the link https://sangam-prototype-omega.vercel.app. Each browser gets its own demo; nothing they click touches the stage laptop.

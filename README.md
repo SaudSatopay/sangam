@@ -10,7 +10,7 @@ Sangam merges every CNL division's view of a customer into one account, finds pr
 
 | Folder | What it is |
 |---|---|
-| `app/` | The working prototype: one offline HTML file with views for the salesperson, sales head, account, region, engine and partners. Open `app/index.html` in a browser; no server needed. |
+| `app/` | The working prototype, offline: views for the salesperson, sales head, account, region, engine and partners, plus a one-click narrated story (`story.js`, press `P`). Open `app/index.html` in a browser; no server needed. |
 | `engine/` | The Python engine: synthetic world generator, record matching, three detectors, recipe miner, what-if re-scoring, pilot sizing and scale benchmark. Writes `app/data/sangam-data.js` and `engine/REPORT.md`. |
 | `finale/` | Finale deck (`sangam-finale.html`, exported to `finale/out/`), explainer PDFs (`finale/docs/`), pitch script, run sheet and Q&A preparation. |
 | `deck/` | Round 1 deck. |

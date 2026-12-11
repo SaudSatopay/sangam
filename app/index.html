@@ -1200,6 +1200,7 @@ main{position:relative;z-index:2;padding:14px 30px 130px;max-width:1720px;margin
 .still .dock,.still .boot{display:none}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 </style>
+<link rel="stylesheet" href="story.css">
 </head>
 <body>
 <div class="boot" id="boot" aria-hidden="true"><div class="bt">
@@ -1228,6 +1229,7 @@ main{position:relative;z-index:2;padding:14px 30px 130px;max-width:1720px;margin
 <div class="dock" role="toolbar" aria-label="Demo controls">
   <div class="dk-date" id="dkDate"></div>
   <span class="dk-sep"></span>
+  <button class="dbtn mag" data-story title="A narrated walk through the problem and the solution, on a simulated account">Play the story<kbd>P</kbd></button>
   <button class="dbtn mag" data-dock="day" title="Move the clock forward one day">+1 day<kbd>D</kbd></button>
   <button class="dbtn beam mag" data-dock="signal" id="btnSignal">Play today's signal<kbd>S</kbd></button>
   <button class="dbtn mag" data-dock="phone" title="Priya's morning digest on WhatsApp">Phone<kbd>W</kbd></button>
@@ -1977,7 +1979,7 @@ function vWhy(){
   return `<section class="wy-hero">
     <header class="wy-top">
       <h1 class="wy-h1 kin hov" id="wyH">${kin(hd[0])}<span class="l2">${kin(hd[1])}</span></h1>
-      <div class="wy-ctl rv" style="--r:1"><div class="seg" id="seg" role="group" aria-label="Compare how the account is seen"><i class="seg-th" id="segTh"></i><button data-seg="0">Today</button><button data-seg="1">With Sangam</button></div><span class="wy-hint">Drag the switch, or press <kbd>←</kbd> <kbd>→</kbd></span></div>
+      <div class="wy-ctl rv" style="--r:1"><div class="seg" id="seg" role="group" aria-label="Compare how the account is seen"><i class="seg-th" id="segTh"></i><button data-seg="0">Today</button><button data-seg="1">With Sangam</button></div><span class="wy-hint">Drag the switch, or press <kbd>←</kbd> <kbd>→</kbd></span><button class="btn gold mag wy-story" data-story>Play the story<kbd>P</kbd></button></div>
     </header>
     <div class="stage" id="stage">
       <svg class="st-svg" id="stSvg" aria-hidden="true">
@@ -2924,5 +2926,6 @@ if (Q.get("preset")) {
 }
 render();
 </script>
+<script src="story.js"></script>
 </body>
 </html>
