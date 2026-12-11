@@ -1,0 +1,471 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Sangam: how it works</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600;700&family=Noto+Serif:wght@500;600&text=%E2%82%B9%C3%97%E2%88%92%E2%89%A5%E2%88%8F&display=swap">
+<link rel="stylesheet" href="doc.css">
+<style>
+.arch{display:grid;grid-template-columns:1fr 6mm 1.15fr 6mm 1fr;align-items:stretch;gap:0}
+.arch .col{border:1px solid var(--line);border-radius:3mm;padding:4mm;background:var(--silt2)}
+.arch .col.eng{background:var(--goldbg);border-color:#EBD39B}
+.arch .col h3{margin-bottom:2.4mm}
+.arch .row{display:flex;align-items:center;gap:2mm;font-size:8.8pt;line-height:1.3;color:var(--soft);padding:1.5mm 0;border-top:1px solid var(--line)}
+.arch .col.eng .row{border-color:#EBD39B}
+.arch .row:first-of-type{border-top:0}
+.arch .row b{font-weight:700}
+.arch .arrow{display:flex;align-items:center;justify-content:center;color:var(--goldt);font:700 14pt/1 var(--body)}
+.arch .step{display:inline-flex;width:4.6mm;height:4.6mm;border-radius:50%;background:var(--ink);color:#fff;font:700 7pt/4.6mm var(--body);justify-content:center;flex:none}
+.back{margin-top:3mm;border:1px dashed var(--mute);border-radius:3mm;padding:3mm 4mm;font-size:8.8pt;color:var(--soft);display:flex;gap:3mm;align-items:center}
+.flow{display:flex;align-items:center;gap:1.6mm;flex-wrap:nowrap}
+.flow span{font:600 8.4pt/1 var(--body);padding:2mm 2.8mm;border-radius:10mm;background:#fff;border:1px solid var(--line);white-space:nowrap}
+.flow span.g{background:var(--gold);border-color:var(--gold);color:#1A1405}
+.flow i{font-style:normal;color:var(--mute)}
+.clocks{display:grid;grid-template-columns:repeat(3,1fr);gap:4mm;margin-top:3mm}
+.clocks div{border-left:2px solid var(--gold);padding:.5mm 0 .5mm 3mm}
+.clocks b{font:600 15pt/1 var(--disp);display:block;margin-bottom:1mm}
+.strip{display:grid;grid-template-columns:9fr 4fr 3fr 4fr;gap:1.5mm;margin:2mm 0 1.5mm}
+.strip div{border-radius:1.6mm;padding:2.2mm 2.6mm;font-size:8.2pt;line-height:1.3;color:var(--soft)}
+.strip b{display:block;font-size:8.8pt}
+.rcpt{display:flex;flex-wrap:wrap;gap:1.4mm}
+.rcpt span{font:500 8pt/1 var(--body);padding:1.6mm 2.4mm;border-radius:1.4mm;background:var(--silt);color:var(--ink)}
+.gloss p{font-size:9pt;margin-bottom:1.6mm}
+.p11 .hr{margin:4.5mm 0}
+.formula{font:500 10.4pt/1.4 var(--disp);color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:2mm;padding:2.6mm 3.4mm;margin:2mm 0}
+</style>
+</head>
+<body>
+
+<!-- 1 COVER -->
+<section class="page cover">
+  <div class="top"><div>Creative Newtech × E-Cell IIT Bombay<br><b>Problem statement 1: wallet share and solution selling</b></div><div style="text-align:right">Final round<br><b>12 December 2026, IIT Bombay</b></div></div>
+  <div class="mark"><span class="deva">संगम</span><span class="word">Sangam</span></div>
+  <div class="art"><!--@streams_dark--></div>
+  <div class="title">
+    <h1>How Sangam works. <span class="b2">What the engine does, and how.</span></h1>
+    <p>A walk through the engine behind the prototype: how it merges customer records, finds opportunities, explains them, gives each one an owner, and how we measured all of it.</p>
+  </div>
+  <div class="bottom">
+    <div><b>Team ALL STARS</b><br>Saud Satopay, Harsh Mishra, Parva Panchal</div>
+    <div><b>Read with</b><br>Sangam: the problem, and how we solve it<br><span class="note">Every number comes from the engine run on synthetic data unless labelled otherwise. python engine/run.py rebuilds all of them in about 20 seconds.</span></div>
+  </div>
+</section>
+
+<!-- 2 ARCHITECTURE -->
+<section class="page">
+  <div class="kick">The system at a glance</div>
+  <h1>Data in, a short list out. <span class="b2">Every night, for every rep.</span></h1>
+  <div class="arch">
+    <div class="col">
+      <h3>Data CNL already has</h3>
+      <div class="row"><span class="dot" style="background:var(--it)"></span>Enterprise IT ledger</div>
+      <div class="row"><span class="dot" style="background:var(--net)"></span>Networking ledger</div>
+      <div class="row"><span class="dot" style="background:var(--sur)"></span>Surveillance ledger</div>
+      <div class="row"><span class="dot" style="background:var(--dc)"></span>Data centre and power ledger</div>
+      <div class="row"><span class="dot" style="background:var(--svc)"></span>Software and services ledger</div>
+      <div class="row">GST e-invoices</div>
+      <div class="row">CRM: quotes, calls, tickets</div>
+      <div class="row">Public signals: tender awards, new sites</div>
+    </div>
+    <div class="arrow">›</div>
+    <div class="col eng">
+      <h3>Nightly engine</h3>
+      <div class="row"><span class="step">1</span><span><b>Unify</b> division records into one account per customer</span></div>
+      <div class="row"><span class="step">2</span><span><b>Build features</b> per account and product category</span></div>
+      <div class="row"><span class="step">3</span><span><b>Detect</b> with three detectors</span></div>
+      <div class="row"><span class="step">4</span><span><b>Calibrate</b> so a 20% score means 20%</span></div>
+      <div class="row"><span class="step">5</span><span><b>Rank</b> by expected margin, with floors</span></div>
+      <div class="row"><span class="step">6</span><span><b>Route</b> to an owner, merge overlaps, start the clock</span></div>
+    </div>
+    <div class="arrow">›</div>
+    <div class="col">
+      <h3>Where people see it</h3>
+      <div class="row"><span><b>Rep's day</b>: up to ten ranked opportunities</span></div>
+      <div class="row"><span><b>WhatsApp digest</b>: the top three</span></div>
+      <div class="row"><span><b>Sales head</b>: every clock in the region</span></div>
+      <div class="row"><span><b>Partner edition</b>: gaps in a partner's own customers</span></div>
+      <div class="row"><span><b>Receipts</b>: every action, chained</span></div>
+    </div>
+  </div>
+  <div class="back"><span class="n g">↻</span><span><b>What comes back:</b> Accept, Quote, Not now with a reason, won and lost. These outcomes retrain and recalibrate the model every month.</span></div>
+
+  <h2 class="mt">What runs when</h2>
+  <table style="margin-top:2mm">
+    <thead><tr><th style="width:24mm">How often</th><th>What runs</th><th class="r" style="width:40mm">Time at 40,000 accounts</th></tr></thead>
+    <tbody>
+      <tr><td><b>Every night</b></td><td>Score every account, rank, route, rebuild every rep's list</td><td class="r"><b>24 s</b></td></tr>
+      <tr><td><b>Every month</b></td><td>Rebuild features, retrain and recalibrate on the latest outcomes</td><td class="r">2.2 min</td></tr>
+      <tr><td><b>Once</b></td><td>Match every customer record from scratch. After that, only new records are matched.</td><td class="r">11.7 min</td></tr>
+    </tbody>
+  </table>
+  <p class="small" style="margin-top:2mm">One desktop (AMD Ryzen 5 7600X, 31 GB). <span class="lb sim">Measured, synthetic</span></p>
+
+  <h2 class="mt">Words used in this paper</h2>
+  <div class="g2 gloss" style="gap:0 8mm;margin-top:2mm">
+    <p><b>Account.</b> One customer, after merging every division's records for it.</p>
+    <p><b>Recipe.</b> The roles a solution needs, such as a smart lab or a server room.</p>
+    <p><b>Core piece.</b> A role a recipe can't do without. Optional pieces are add-ons.</p>
+    <p><b>Opportunity.</b> A suggested sale to one account, with an owner and a clock.</p>
+    <p><b>P(win).</b> The calibrated chance the account buys within 90 days.</p>
+    <p><b>Expected margin.</b> P(win) multiplied by the margin on the deal.</p>
+    <p><b>Signal.</b> An event that hints at a project: a tender won, a new site, e-invoice growth.</p>
+    <p><b>Snapshot.</b> The data as it stood at the end of one month, used to test without peeking ahead.</p>
+  </div>
+  <div class="foot"><span><b>Sangam</b>: how it works</span><span>2 / 11</span></div>
+</section>
+
+<!-- 3 UNIFY -->
+<section class="page">
+  <div class="kick">Step 1: unify, brief point 1</div>
+  <h1>Five ledgers in. <span class="b2">One clean account out.</span></h1>
+  <p class="lede">Each division keeps its own customer records, so one customer can appear four times, under slightly different names, registered in different states. Sangam merges them first, because every later step relies on one account per customer.</p>
+  <table>
+    <thead><tr><th style="width:8mm"></th><th style="width:38mm">Rule</th><th>How it links records</th><th class="r" style="width:22mm">Records linked</th></tr></thead>
+    <tbody>
+      <tr><td><span class="n">1</span></td><td><b>Exact GSTIN</b></td><td>The same 15-character GST number.</td><td class="r"><b>6,207</b></td></tr>
+      <tr><td><span class="n">2</span></td><td><b>Same PAN, other state</b></td><td>Characters 3 to 12 of a GSTIN are the company's PAN, so its registrations in two states link up.</td><td class="r"><b>512</b></td></tr>
+      <tr><td><span class="n">3</span></td><td><b>Name and city</b></td><td>For records with no GSTIN: cleaned names compared within the same state. Similarity of 0.92 or more in the same city links automatically.</td><td class="r"><b>1,190</b></td></tr>
+      <tr><td><span class="n">4</span></td><td><b>Sent to a person</b></td><td>Similarity between 0.78 and 0.92, or a strong match in another city, goes to a review queue.</td><td class="r"><b>21</b></td></tr>
+    </tbody>
+  </table>
+  <p class="small mt">Name cleaning removes case, punctuation, M/s, branch suffixes, and Pvt Ltd versus Private Limited, and tolerates one-letter typos.</p>
+  <div class="g4 mt2">
+    <div class="stat rule-top"><div class="v">8,113</div><p>division customer records in, 1,233 of them with no GSTIN</p></div>
+    <div class="stat rule-top"><div class="v g">2,033</div><p>accounts out. The true number in the synthetic world is 2,000.</p></div>
+    <div class="stat rule-top"><div class="v">99.94%</div><p>of merges correct (precision)</p></div>
+    <div class="stat rule-top"><div class="v">99.07%</div><p>of true pairs found (recall), with the review queue unresolved</p></div>
+  </div>
+  <p class="mt"><span class="lb sim">Simulated</span> &nbsp;Scored against the synthetic world's ground truth. Real customer masters are messier: abbreviations, transliteration, re-used trade names. Expect a larger review queue on CNL's data.</p>
+  <div class="hr"></div>
+  <h2 class="mb">What every account carries after merging</h2>
+  <div class="g4">
+    <div class="item"><h3>Purchases</h3><p>36 months, every division, keyed on GSTIN.</p></div>
+    <div class="item"><h3>Install base</h3><p>What is in the field, and when each warranty ends.</p></div>
+    <div class="item"><h3>Business signals</h3><p>E-invoice growth, tenders won, new sites.</p></div>
+    <div class="item"><h3>Interactions</h3><p>Quotes, calls, tickets, and Not-now reasons.</p></div>
+  </div>
+  <div class="panel mt2">
+    <p style="margin:0"><b>The one step that grows faster than accounts.</b> Each record without a GSTIN is compared by name with every account in the same state that shares a word. At 40,000 accounts that takes 11.7 minutes. It runs once from scratch; after that, only new records are matched each night. Tighter matching on rarer words plus city is the known fix.</p>
+  </div>
+  <div class="foot"><span><b>Sangam</b>: how it works</span><span>3 / 11</span></div>
+</section>
+
+<!-- 4 DETECT -->
+<section class="page">
+  <div class="kick">Step 2: detect, brief point 2</div>
+  <h1>Three detectors, one ranked list. <span class="b2">Every score is a calibrated chance.</span></h1>
+  <div class="g3">
+    <div class="item"><h3><span class="dot" style="background:var(--it)"></span>Next product</h3>
+      <p>For every account and every category it hasn't bought from CNL in 12 months: will it buy in the next 3 months?</p>
+      <p>Gradient-boosted trees (LightGBM) on purchase history, division spend, signals and install base, then isotonic calibration.</p></div>
+    <div class="item"><h3><span class="dot" style="background:var(--gold)"></span>Solution gap</h3>
+      <p>An account already owns at least 40% of a recipe's core pieces, but not all of them.</p>
+      <p>Its chance combines the next-product chances of each missing core piece, calibrated on 21,534 past gaps.</p></div>
+    <div class="item"><h3><span class="dot" style="background:var(--svc)"></span>Renewal and annuity</h3>
+      <p>Warranty, AMC and licence clocks running out, and recent hardware with no AMC or monitoring attached.</p>
+      <p>Turns one-off sales into recurring revenue.</p></div>
+  </div>
+  <div class="g2 mt2">
+    <div>
+      <h2>How the list is built</h2>
+      <div class="formula">Expected margin = P(win) × margin</div>
+      <ul class="ticks">
+        <li><b>Floors.</b> Nothing is raised below a 5% chance or ₹2,000 of expected margin.</li>
+        <li><b>Merges.</b> A next-product or AMC suggestion that belongs to a raised solution is folded into it.</li>
+        <li><b>Cap.</b> Ten per rep, highest expected margin first.</li>
+      </ul>
+      <h2 class="mt">Solution chance, exactly</h2>
+      <div class="formula">P(win) = calibrate( 1 − ∏ (1 − p<sub>i</sub>) )</div>
+      <p>where p<sub>i</sub> is the calibrated next-product chance for each missing core piece. Calibration keeps the result honest: across many gaps scored at 30%, about 30% should buy.</p>
+    </div>
+    <div class="panel gold">
+      <h2>Worked example: OP-00001</h2>
+      <p><b>Shree Infotech, Pune.</b> Smart lab for 12 labs. CNL already sold 2 of 5 core pieces (40%).</p>
+      <table style="margin:2mm 0 3mm">
+        <thead><tr><th>Missing core piece</th><th class="r">Chance</th></tr></thead>
+        <tbody>
+          <tr><td>Interactive flat panels, 12 at ₹1,40,000</td><td class="r">24.9%</td></tr>
+          <tr><td>Wi-Fi access points, 24 at ₹22,000</td><td class="r">29.7%</td></tr>
+          <tr><td>AMC on 240 devices at ₹4,500</td><td class="r">24.9%</td></tr>
+          <tr class="me"><td>Solution, calibrated</td><td class="r">68.8%</td></tr>
+        </tbody>
+      </table>
+      <p style="margin:0">Deal value <b>₹32.88 lakh</b>, margin <b>₹4.71 lakh</b>, expected margin <b>₹3.24 lakh</b>: first on Priya's list. <span class="lb sim">Simulated</span></p>
+    </div>
+  </div>
+  <div class="panel mt2">
+    <h3>A signal is not an opportunity</h3>
+    <p style="margin:0">On 4 December an account won a tender for CCTV at four sites. Sangam saw it and raised nothing: CNL supplies only 25% of that account's Surveillance site core pieces, below the 40% rule, and the best related line had an expected margin of ₹1,388, under the ₹2,000 floor. In the synthetic ground truth, no project sat behind that signal. Filtering out decoys like this keeps reps' lists credible.</p>
+  </div>
+  <div class="foot"><span><b>Sangam</b>: how it works</span><span>4 / 11</span></div>
+</section>
+
+<!-- 5 RECIPES -->
+<section class="page">
+  <div class="kick">Step 2, continued: the recipe book</div>
+  <h1>The recipe book writes itself. <span class="b2">Mined from invoices, approved by people.</span></h1>
+  <p class="lede">Hand-written recipes go stale as the catalogue grows. The miner reads only account, month, category and quantity from invoice lines, and finds what customers buy together when they start a project.</p>
+  <div class="g5">
+    <div class="item"><h3><span class="n">1</span></h3><p><b>Find project lines.</b> A category new to the account in 6 months, or a quantity spike of 2.5 times: 26,038 of 71,011 lines.</p></div>
+    <div class="item"><h3><span class="n">2</span></h3><p><b>Chain into bursts.</b> Project lines close in time, per account: 5,881 bursts with two or more categories.</p></div>
+    <div class="item"><h3><span class="n">3</span></h3><p><b>Seed.</b> Triples of categories that turn up together at least twice as often as chance.</p></div>
+    <div class="item"><h3><span class="n">4</span></h3><p><b>Grow and prune.</b> Add categories that tend to join each seed; drop near-duplicate bundles.</p></div>
+    <div class="item"><h3><span class="n g">5</span></h3><p><b>People approve.</b> Each bundle goes to the Solutions team before the engine uses it.</p></div>
+  </div>
+  <h2 class="mt mb">What it found</h2>
+  <table>
+    <thead><tr><th>Mined bundle: share of its bursts containing each category</th><th class="r">Bursts</th><th>Closest hidden recipe</th><th class="r">Core found</th></tr></thead>
+    <tbody>
+      <tr><td>Storage 88%, UPS 84%, servers 83%, racks 76%</td><td class="r">224</td><td><b>Server room</b></td><td class="r">4 of 5</td></tr>
+      <tr><td>NVRs 93%, IP cameras 88%, video software 87%, monitoring 55%</td><td class="r">214</td><td><b>Surveillance site</b></td><td class="r">3 of 4</td></tr>
+      <tr><td>Wi-Fi APs 95%, cabling 92%, firewalls 90%, racks 71%, monitoring 67%</td><td class="r">106</td><td><b>Campus Wi-Fi</b></td><td class="r">3 of 4</td></tr>
+      <tr><td>Wi-Fi APs 93%, firewalls 92%, Microsoft 365 91%, laptops 88%, endpoint security 88%</td><td class="r">99</td><td><b>Hybrid office</b></td><td class="r">5 of 5</td></tr>
+      <tr><td>Printers 91%, IP cameras 86%, UPS 86%, NVRs 75%, desktops 74%</td><td class="r">65</td><td><b>Retail store</b></td><td class="r">4 of 5</td></tr>
+      <tr><td>Wi-Fi APs 92%, cabling 92%, interactive panels 90%, AMC 90%, desktops 76%</td><td class="r">63</td><td><b>Smart lab</b></td><td class="r">5 of 5</td></tr>
+      <tr class="me"><td>Printers, Wi-Fi APs, firewalls, each 100%</td><td class="r">114</td><td>New candidate for people to judge</td><td class="r">n/a</td></tr>
+    </tbody>
+  </table>
+  <div class="g3 mt">
+    <div class="stat rule-top"><div class="v g">6 of 6</div><p>hidden recipes found, with no list to start from</p></div>
+    <div class="stat rule-top"><div class="v">24 of 28</div><p>of their core pieces recovered</p></div>
+    <div class="stat rule-top"><div class="v">1</div><p>new candidate bundle for the Solutions team</p></div>
+  </div>
+  <div class="panel mt">
+    <p style="margin:0"><b>Is this circular?</b> We planted six recipes in the synthetic world to test the miner, the way a fire drill tests an alarm. The miner never sees them, and we compared only after mining. That shows the method works, not that CNL's recipes look like ours; on real data, people approve every recipe. <span class="lb sim">Simulated</span></p>
+  </div>
+  <div class="foot"><span><b>Sangam</b>: how it works</span><span>5 / 11</span></div>
+</section>
+
+<!-- 6 EXPLAIN -->
+<section class="page">
+  <div class="kick">Explainability</div>
+  <h1>Every score shows its reasons. <span class="b2">And every reason can be tested.</span></h1>
+  <div class="g2">
+    <div>
+      <h2>Reasons, in plain words</h2>
+      <p>For each score, the model's own contributions (TreeSHAP) are grouped into families, such as signals, division spend and recipe progress, and written as sentences. Each sentence shows its source.</p>
+      <div class="item"><h3>Won a Zilla Parishad (Pune) tender for computer labs in 12 government schools</h3><p class="small">Source: public tender award notice, 7 Dec 2026. Share of the score: 63%</p></div>
+      <div class="item"><h3>Already buys from CNL in Enterprise IT (₹132.8 lakh), Networking (₹32.3 lakh) and Software and services (₹7.6 lakh)</h3><p class="small">Source: CNL invoices, every division, last 12 months. Share: 18%</p></div>
+      <div class="item"><h3>Already buys 2 of 5 core Smart lab pieces: 240 laptops, Cat6 cabling for 12 sites</h3><p class="small">Source: CNL invoices. Share: 12%</p></div>
+    </div>
+    <div>
+      <h2>What-if: switch a reason off</h2>
+      <p>The account is scored again with that evidence removed. Events are set to never-happened; spend and turnover are set to the median account. The new score goes through the same model and calibration.</p>
+      <table>
+        <thead><tr><th>Evidence removed</th><th></th><th class="r">P(win)</th></tr></thead>
+        <tbody>
+          <tr class="me"><td>Nothing: live score</td><td><span class="bar" style="width:27.5mm"></span></td><td class="r">68.8%</td></tr>
+          <tr><td>The tender</td><td><span class="bar b" style="width:10.3mm"></span></td><td class="r">25.7%</td></tr>
+          <tr><td>Division spend</td><td><span class="bar b" style="width:18.2mm"></span></td><td class="r">45.5%</td></tr>
+          <tr><td>Recipe progress</td><td><span class="bar b" style="width:27.5mm"></span></td><td class="r">68.8%</td></tr>
+          <tr><td>Tender and division spend</td><td><span class="bar b" style="width:7mm"></span></td><td class="r">17.5%</td></tr>
+          <tr><td>Division spend and recipe</td><td><span class="bar b" style="width:22.2mm"></span></td><td class="r">55.6%</td></tr>
+          <tr><td>All three</td><td><span class="bar b" style="width:7.4mm"></span></td><td class="r">18.5%</td></tr>
+        </tbody>
+      </table>
+      <p class="small mt">Available for 307 of 376 opportunities, all whose reasons come from the model. Removing recipe progress changes nothing here: the calibration curve is flat at that level. We show it as it is. <span class="lb sim">Simulated</span></p>
+    </div>
+  </div>
+  <div class="hr"></div>
+  <div class="g46">
+    <div>
+      <h2>Receipts</h2>
+      <p>Every action writes a receipt: who acted, on what, using which data, under which rule, and what left CNL. Each receipt carries a hash of the one before, so an edited history shows.</p>
+      <p class="small">The prototype uses a simple FNV-1a hash; a production build would use a cryptographic hash such as SHA-256.</p>
+    </div>
+    <div class="panel">
+      <h3>Receipt for OP-00001</h3>
+      <div class="rcpt mt">
+        <span>OP-00001</span><span>owner Priya R.</span><span>credit 60/20/20</span><span>data: tender notice, CNL invoices</span><span>rule: chance ≥ 5%, expected margin ≥ ₹2,000</span><span>sent outside CNL: nothing</span><span>sealed to the previous receipt</span>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span><b>Sangam</b>: how it works</span><span>6 / 11</span></div>
+</section>
+
+<!-- 7 ROUTE AND WORK -->
+<section class="page">
+  <div class="kick">Steps 3 and 4: route and work, brief points 3 and 4</div>
+  <h1>Every opportunity gets an owner. <span class="b2">Every owner gets a clock.</span></h1>
+  <div class="flow"><span>Signal</span><i>›</i><span>Opportunity</span><i>›</i><span>Assigned</span><i>›</i><span>Accepted</span><i>›</i><span>Quoted</span><i>›</i><span class="g">Won</span><i>or</i><span>Lost, with a reason</span></div>
+  <div class="clocks">
+    <div><b>48 hours</b>no action: a reminder to the owner</div>
+    <div><b>5 days</b>still nothing: it goes to the sales head</div>
+    <div><b>10 days</b>it is reassigned to a colleague</div>
+  </div>
+  <h2 class="mt2 mb">Who owns what</h2>
+  <table>
+    <thead><tr><th style="width:40mm">Opportunity</th><th>Owner and credit</th></tr></thead>
+    <tbody>
+      <tr><td><b>Solution gap</b></td><td>The rep who covers the account's main division owns it. Reps covering the divisions of the missing pieces become co-owners, with a written credit split: 60/40, or 60/20/20 with two co-owners.</td></tr>
+      <tr><td><b>Next product</b></td><td>The rep who covers that product's division.</td></tr>
+      <tr><td><b>Renewal and annuity</b></td><td>The Software and services rep.</td></tr>
+      <tr><td><b>Partner-served account</b></td><td>Routed through the partner's owner at CNL, with the partner credited. No direct pitch to the end customer.</td></tr>
+      <tr><td><b>Overlaps</b></td><td>Suggestions from several divisions for the same recipe become one opportunity, not three.</td></tr>
+      <tr><td><b>Not now</b></td><td>Needs a reason. The item comes back after 60 days, and the reason feeds next month's retraining.</td></tr>
+    </tbody>
+  </table>
+  <h2 class="mt2 mb">Where the work happens</h2>
+  <div class="g2" style="gap:5mm 8mm">
+    <div class="item"><h3>Rep's day</h3><p>Up to ten ranked opportunities, each with its reasons, the missing pieces and a draft bill of materials. Accept, Draft quote, or Not now.</p></div>
+    <div class="item"><h3>Sales head</h3><p>Every open opportunity in the region with its clock; overdue ones first. One click reassigns.</p></div>
+    <div class="item"><h3>WhatsApp digest</h3><p>The top three each morning, with quick replies to accept or say Not now. A mock of a WhatsApp Business message in the prototype; nothing is ever sent to customers.</p></div>
+    <div class="item"><h3>Partner edition</h3><p>Each partner sees the gaps in its own customers and can ask CNL to quote. Recipes are shared; customers never are.</p></div>
+  </div>
+  <p class="small mt2">In the demo, statuses, ages, reminders and escalations are simulated in a fixed, repeatable way. The rules above are what produce them.</p>
+  <div class="foot"><span><b>Sangam</b>: how it works</span><span>7 / 11</span></div>
+</section>
+
+<!-- 8 MEASURE -->
+<section class="page">
+  <div class="kick">How we measured accuracy</div>
+  <h1>Measured before it's trusted. <span class="b2">On months the model never saw.</span></h1>
+  <p>36 months of synthetic data, split by time so the test never peeks ahead. Each snapshot uses only data up to its month; the label is whether the account bought in the next three months.</p>
+  <div class="strip">
+    <div style="background:var(--silt)"><b>Train</b>Snapshots from months 12 to 21, labels to month 24</div>
+    <div style="background:var(--silt)"><b>Tune</b>Months 24 to 27</div>
+    <div style="background:var(--silt2);border:1px dashed var(--line)"><b>Gap</b>no overlap</div>
+    <div style="background:var(--goldbg)"><b>Test</b>Months 31 to 33</div>
+  </div>
+  <p class="small">82,286 test rows (account and category pairs), 4.4% of which bought. Leakage check: features for months 21 and 31 are identical when every later record is deleted.</p>
+  <div class="g64 mt">
+    <figure>
+      <h3>Share of each rep's top ten bought within 90 days</h3>
+      <div class="mt"><!--@precision--></div>
+      <figcaption>Sangam's lists are 1.8 times as precise as the best rule of thumb. Baseline ties go to the bigger account, which makes the baselines stronger.</figcaption>
+    </figure>
+    <figure>
+      <h3>Predicted against observed</h3>
+      <div class="mt"><!--@calibration--></div>
+      <figcaption>10 bins of 8,229 rows. Slightly over-predicts in every bin, partly because December only has data to the 8th.</figcaption>
+    </figure>
+  </div>
+  <table class="mt2">
+    <thead><tr><th>Method</th><th class="r">Top-10 precision</th><th class="r">Recall in top 20</th><th class="r">Solution hit</th><th class="r">Calibration error</th><th class="r">Value on lists, per run</th><th class="r">AUC</th></tr></thead>
+    <tbody>
+      <tr class="me"><td>Sangam</td><td class="r">25.0%</td><td class="r">14.4%</td><td class="r">31.0%</td><td class="r">0.99 pts</td><td class="r">₹4.94 Cr</td><td class="r">0.771</td></tr>
+      <tr><td>Popularity</td><td class="r">14.2%</td><td class="r">9.1%</td><td class="r">25.4%</td><td class="r">0.59 pts</td><td class="r">₹3.68 Cr</td><td class="r">0.704</td></tr>
+      <tr><td>Co-purchase rules</td><td class="r">12.9%</td><td class="r">7.6%</td><td class="r">21.2%</td><td class="r">2.06 pts</td><td class="r">₹4.53 Cr</td><td class="r">0.672</td></tr>
+    </tbody>
+  </table>
+  <p class="small mt"><b>Solution hit</b>: share of flagged gaps in a rep's top ten where a missing core piece was bought within 90 days; 11.8% if gaps are not ranked at all. <b>Calibration error</b>: average gap between predicted and observed rates across the 10 bins; 0.67 points on the two complete test months. Popularity is better calibrated, but its ranking is worse, and ranking decides what a rep calls. <span class="lb sim">Simulated</span></p>
+  <div class="foot"><span><b>Sangam</b>: how it works</span><span>8 / 11</span></div>
+</section>
+
+<!-- 9 PROVE -->
+<section class="page">
+  <div class="kick">Step 5: prove it, brief point 5</div>
+  <h1>We ran the pilot 2,000 times. <span class="b2">Then chose what it can actually prove.</span></h1>
+  <div class="g46">
+    <div>
+      <h2>Design</h2>
+      <ul class="ticks">
+        <li>300 accounts with Sangam against 300 without, drawn from 1,082 active accounts in the South and West.</li>
+        <li>Accounts paired on segment and past revenue before splitting.</li>
+        <li>Revenue capped at the 99th percentile, so one huge order can't decide the result.</li>
+        <li>Adjusted for each account's past cross-sell and total revenue (ANCOVA). One-sided test at 5%.</li>
+        <li>Each lift simulated 2,000 times, using the spread of the synthetic accounts' own revenue.</li>
+      </ul>
+    </div>
+    <figure>
+      <h3>Chance the pilot catches a true lift</h3>
+      <div class="mt"><!--@power--></div>
+    </figure>
+  </div>
+  <table class="mt">
+    <thead><tr><th>True lift</th><th class="r">+5%</th><th class="r">+10%</th><th class="r">+15%</th><th class="r">+20%</th><th class="r">+30%</th><th class="r">+50%</th></tr></thead>
+    <tbody>
+      <tr class="me"><td>Accounts buying a new category, 6 months</td><td class="r">20%</td><td class="r">51%</td><td class="r">81%</td><td class="r">96%</td><td class="r">100%</td><td class="r">100%</td></tr>
+      <tr><td>Accounts buying a new category, 4 months</td><td class="r">15%</td><td class="r">34%</td><td class="r">58%</td><td class="r">81%</td><td class="r">99%</td><td class="r">100%</td></tr>
+      <tr><td>Cross-sell rupees per account, 6 months</td><td class="r">7%</td><td class="r">11%</td><td class="r">15%</td><td class="r">20%</td><td class="r">34%</td><td class="r">62%</td></tr>
+    </tbody>
+  </table>
+  <p class="small mt">With no real lift, the test raises a false alarm 4.5% of the time (the target is 5%). 64% of accounts buy some new category within 6 months anyway; the control group accounts for that. <span class="lb sim">Simulated</span></p>
+  <div class="g2 mt2">
+    <div>
+      <h2>What follows from it</h2>
+      <p>Rupees per account swing too much to judge at 300 against 300: a real +20% shows up one time in five. Accounts buying a new category are steadier: +15% is caught four times in five by month 6, and +20% by month 4.</p>
+      <p>So the go-or-stop metric counts accounts. Rupees are reported with a confidence interval and attributed through a <b>holdout</b>: a share of raised opportunities is withheld from reps, and the difference in conversion is Sangam's effect.</p>
+    </div>
+    <div>
+      <h2>The written rule</h2>
+      <div class="item"><h3 style="color:var(--net)">Scale</h3><p>New-category lift proven at month 6, and reps work the list.</p></div>
+      <div class="item"><h3 style="color:var(--goldt)">Iterate</h3><p>Positive but not yet proven: fix data or recipes, three more months.</p></div>
+      <div class="item"><h3 style="color:var(--sur)">Stop</h3><p>No lift by month 4, when a real +20% would already show, or reps ignore the list.</p></div>
+    </div>
+  </div>
+  <div class="foot"><span><b>Sangam</b>: how it works</span><span>9 / 11</span></div>
+</section>
+
+<!-- 10 SCALE -->
+<section class="page">
+  <div class="kick">Scalability, measured</div>
+  <h1>It grows with accounts. <span class="b2">Not with people.</span></h1>
+  <p class="lede">We generated synthetic worlds from 2,000 to 40,000 accounts and timed every step end to end on one desktop. The number of reps stayed at 40 throughout; each still got a top ten.</p>
+  <div class="g64">
+    <figure>
+      <h3>Nightly scoring and routing time</h3>
+      <div class="mt"><!--@scale--></div>
+      <figcaption>Twenty times the accounts took 22 times as long: the nightly run grows in step with accounts.</figcaption>
+    </figure>
+    <div>
+      <div class="stat rule-top"><div class="v g">24 s</div><p>to score and route 40,000 accounts, every night</p></div>
+      <div class="stat rule-top mt"><div class="v">2.2 min</div><p>to retrain and recalibrate each month</p></div>
+      <div class="stat rule-top mt"><div class="v">8.1 GB</div><p>peak memory at 40,000 accounts and 14.4 lakh invoice lines</p></div>
+    </div>
+  </div>
+  <table class="mt2">
+    <thead><tr><th>Accounts</th><th class="r">Invoice lines</th><th class="r">Matching</th><th class="r">Features</th><th class="r">Train and validate</th><th class="r">Nightly run</th><th class="r">Full rebuild</th><th class="r">Peak memory</th></tr></thead>
+    <tbody><!--@scale_table--></tbody>
+  </table>
+  <p class="small mt">AMD Ryzen 5 7600X, 12 threads, 31 GB; LightGBM on 4 threads; measured 9 December 2026. <span class="lb sim">Measured, synthetic</span></p>
+  <div class="g2 mt2">
+    <div class="item"><h3>What grows faster, and why it's fine</h3><p>Matching records without a GSTIN by name grows faster than accounts: it is most of the full rebuild at 40,000. It runs once; after that only new records are matched. On real B2B data most customers should have a GSTIN, since B2B e-invoices carry one; those records skip this step.</p></div>
+    <div class="item"><h3>Next steps for scale</h3><p>Not yet built: tighter blocking for the first full match, scoring accounts in parallel, and running the same engine for each partner in the partner edition.</p></div>
+  </div>
+  <div class="foot"><span><b>Sangam</b>: how it works</span><span>10 / 11</span></div>
+</section>
+
+<!-- 11 RULES, STACK, LIMITS -->
+<section class="page p11">
+  <div class="kick">Rules, build and limits</div>
+  <h1>Built inside the rules. <span class="b2">Built to be checked.</span></h1>
+  <div class="g3">
+    <div class="item"><h3>DPDP Act 2023</h3><p>Contacts are personal data: one purpose, minimised, stored in India, deletable.</p></div>
+    <div class="item"><h3>Competition Act 2002</h3><p>One partner's prices and margins are never shown to another.</p></div>
+    <div class="item"><h3>OEM deal registration</h3><p>Routing will check registered deals before assigning. A design rule, not yet built.</p></div>
+    <div class="item"><h3>CNL's own data only</h3><p>Its invoices, CRM and public signals. No bought data.</p></div>
+    <div class="item"><h3>People decide</h3><p>The model suggests; a person acts. Nothing reaches a customer without one.</p></div>
+    <div class="item"><h3>Same rules for every partner</h3><p>Routing rules are written down and can be audited.</p></div>
+  </div>
+  <div class="hr"></div>
+  <div class="g2">
+    <div>
+      <h2>How it is built</h2>
+      <p><b>Engine.</b> Python 3.10 with pandas, NumPy, scikit-learn and LightGBM. Fixed seed (42) and fixed thread count, so the same input gives the same export, byte for byte. The full run takes about 20 seconds.</p>
+      <p><b>Synthetic world.</b> 2,000 accounts, 40 reps, 5 divisions, 20 categories, 6 recipes, 36 months: 71,011 CNL invoice lines, 47,738 hidden competitor purchases as the true wallet, and 24,037 signals, 2,629 of them decoys.</p>
+      <p><b>App.</b> One offline HTML file with no server; the same file is deployed as a static site. All demo state stays in the browser.</p>
+    </div>
+    <div>
+      <h2>Path into CNL</h2>
+      <div class="item"><h3><span class="n">1</span>Read-only exports</h3><p>Business Central, the CRM and GST e-invoice data. Business Central has standard APIs.</p></div>
+      <div class="item"><h3><span class="n">2</span>Four-week backtest</h3><p>The same test as on synthetic data, on CNL's own history.</p></div>
+      <div class="item"><h3><span class="n">3</span>Shadow mode</h3><p>Lists run beside the reps; nobody acts on them yet.</p></div>
+      <div class="item"><h3><span class="n">4</span>Live in the CRM and WhatsApp</h3><p>Write-back only after shadow mode.</p></div>
+    </div>
+  </div>
+  <div class="hr"></div>
+  <h2 class="mb">Limits we state up front</h2>
+  <div class="g3" style="gap:4mm 6mm">
+    <p><b>Synthetic data.</b> The numbers prove the pipeline and the measurement run end to end, not accuracy on CNL's customers.</p>
+    <p><b>Wallet share is estimated</b> from turnover band and segment. The pilot's stop rule needs no estimate.</p>
+    <p><b>Messier names on real data</b> will mean a larger review queue for matching.</p>
+    <p><b>Calibration drifts.</b> Ours over-predicts slightly; monthly recalibration corrects it.</p>
+    <p><b>Recipes need approval</b> from the Solutions team before use.</p>
+    <p><b>Adoption is the biggest risk.</b> If reps ignore the list, nothing else matters; it is in the stop rule.</p>
+  </div>
+  <div class="foot"><span><b>Sangam</b>: how it works</span><span>11 / 11</span></div>
+</section>
+
+</body>
+</html>

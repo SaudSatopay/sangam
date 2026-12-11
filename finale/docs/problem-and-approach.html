@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Sangam: the problem, and how we solve it</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600;700&family=Noto+Serif:wght@500;600&text=%E2%82%B9%C3%97%E2%88%92%E2%89%A5&display=swap">
+<link rel="stylesheet" href="doc.css">
+</head>
+<body>
+
+<!-- 1 COVER -->
+<section class="page cover">
+  <div class="top"><div>Creative Newtech × E-Cell IIT Bombay<br><b>Problem statement 1: wallet share and solution selling</b></div><div style="text-align:right">Final round<br><b>12 December 2026, IIT Bombay</b></div></div>
+  <div class="mark"><span class="deva">संगम</span><span class="word">Sangam</span></div>
+  <div class="art"><!--@streams_dark--></div>
+  <div class="title">
+    <h1>The problem, <span class="b2">and how we solve it.</span></h1>
+    <p>CNL's next phase of growth is already inside its customer base. This paper explains why it stays hidden today, and how Sangam finds it, gives it to the right person and proves the result.</p>
+  </div>
+  <div class="bottom">
+    <div><b>Team ALL STARS</b><br>Saud Satopay, Harsh Mishra, Parva Panchal</div>
+    <div><b>Read with</b><br>Sangam: how it works, the engine step by step<br><span class="note">Working prototype on synthetic data. Every number is labelled Sourced, Simulated, Target or Illustrative.</span></div>
+  </div>
+</section>
+
+<!-- 2 THE BUSINESS PROBLEM -->
+<section class="page">
+  <div class="kick">The business problem</div>
+  <h1>CNL plans to more than double by FY29. <span class="b2">Its sales floor can't double with it.</span></h1>
+  <div class="g64">
+    <figure>
+      <!--@growth-->
+      <figcaption>Revenue from operations, ₹ crore. FY25 and FY26 from CNL's published results; FY29 is the company's stated target. <span class="lb src">Sourced</span></figcaption>
+    </figure>
+    <div>
+      <div class="stat rule-top"><div class="v">52%</div><p>revenue growth in FY26, from ₹1,774 Cr to ₹2,700 Cr</p></div>
+      <div class="stat rule-top mt"><div class="v">~30%<small>a year</small></div><p>needed every year to reach about ₹6,000 Cr by FY29</p></div>
+      <div class="stat rule-top mt"><div class="v">5,000+</div><p>products from 26+ brands, sold through 10,000+ channel partners</p></div>
+    </div>
+  </div>
+  <div class="hr"></div>
+  <div class="g2">
+    <div>
+      <h2>Where the growth has to come from</h2>
+      <p>Creative Newtech distributes IT through five divisions: Enterprise IT, Networking, Surveillance, Data centre and power, and Software and services. To reach its FY29 target, revenue has to grow about 30% a year, three years running.</p>
+      <p>Hiring 30% more salespeople every year is slow and expensive, and new customers take the longest to win. The cheapest growth sits with customers CNL already serves: selling them the categories they now buy elsewhere, and whole solutions instead of single boxes.</p>
+      <p>That share of a customer's IT spend is <b>wallet share</b>. Problem statement 1 asks how CNL can grow it.</p>
+    </div>
+    <div>
+      <h2>What the brief asks for</h2>
+      <div class="item"><h3><span class="n">1</span>Model the data</h3><p>One view of each customer across all divisions.</p></div>
+      <div class="item"><h3><span class="n">2</span>Detect the opportunity</h3><p>What each account is likely to need next, and why.</p></div>
+      <div class="item"><h3><span class="n">3</span>Capture and route it</h3><p>To an owner who is accountable for acting on it.</p></div>
+      <div class="item"><h3><span class="n">4</span>A working prototype</h3><p>Views for the salesperson and the sales head that scale without adding people.</p></div>
+      <div class="item"><h3><span class="n">5</span>Prove it works</h3><p>A pilot, attribution, and a clear decision to scale or stop.</p></div>
+    </div>
+  </div>
+  <div class="foot"><span><b>Sangam</b>: the problem, and how we solve it</span><span>2 / 8</span></div>
+</section>
+
+<!-- 3 ONE ACCOUNT -->
+<section class="page">
+  <div class="kick">The problem in one account</div>
+  <h1>One customer, four sales teams. <span class="b2">Nobody sees the twelve school labs.</span></h1>
+  <div class="g2">
+    <div>
+      <h2>What each division sees</h2>
+      <div class="item"><h3><span class="dot" style="background:var(--it)"></span>Enterprise IT</h3><p>240 laptops, bought in October. A good month.</p></div>
+      <div class="item"><h3><span class="dot" style="background:var(--net)"></span>Networking</h3><p>Cat6 cabling for 12 sites, in September. Another good order.</p></div>
+      <div class="item"><h3><span class="dot" style="background:var(--sur)"></span>Surveillance</h3><p>Nothing. This customer has never bought cameras from CNL.</p></div>
+      <div class="item"><h3><span class="dot" style="background:var(--svc)"></span>Software and services</h3><p>No AMC on any of the new equipment.</p></div>
+    </div>
+    <div class="panel gold">
+      <h2>What is actually happening</h2>
+      <p><b>Shree Infotech, Pune</b>, a system integrator, has won a tender to fit out computer labs in twelve government schools. A smart lab needs five core pieces:</p>
+      <div style="margin:3mm 0 2mm"><span class="pill have">Laptops</span><span class="pill have">Structured cabling</span><span class="pill miss">Interactive flat panels</span><span class="pill miss">Wi-Fi access points</span><span class="pill miss">AMC</span><span class="pill opt">IP cameras, optional</span><span class="pill opt">Monitoring, optional</span></div>
+      <p class="small" style="margin-bottom:3mm"><span class="pill have" style="padding:.8mm 2mm;margin:0 1mm 0 0">dark</span> bought from CNL &nbsp; <span class="pill miss" style="padding:.8mm 2mm;margin:0 1mm 0 0">dashed</span> still to buy</p>
+      <p>CNL has sold two of the five. Each division saw a good order; none saw the lab. Unless someone puts the pieces together, a competitor sells the other three.</p>
+      <span class="lb ill">Illustrative account, synthetic data</span>
+    </div>
+  </div>
+  <div class="hr"></div>
+  <h2 class="mb">Why this keeps happening</h2>
+  <div class="g3">
+    <div class="item"><h3>Split view</h3><p>Each division has its own ledger and its own customer records, sometimes under slightly different names. Nobody sees the whole account.</p></div>
+    <div class="item"><h3>No pattern engine</h3><p>Nothing notices that laptops plus cabling plus a tender add up to a lab. Spotting it depends on one salesperson's memory.</p></div>
+    <div class="item"><h3>Flat headcount</h3><p>The portfolio grows faster than the sales team can. With 5,000+ products, no rep can know what every customer should buy next.</p></div>
+  </div>
+  <h2 class="mt2 mb">What it costs CNL</h2>
+  <div class="g3">
+    <div class="item"><h3>Wallet share leaks</h3><p>Competitors win the categories CNL never offered, one at a time, inside accounts CNL already serves.</p></div>
+    <div class="item"><h3>Solutions sold as boxes</h3><p>Whole solutions bring in services and software, which earn more margin than hardware. Split across divisions, they get sold piece by piece, or not at all.</p></div>
+    <div class="item"><h3>Renewals lapse</h3><p>Warranties, AMC contracts and licences expire without anyone calling, and recurring revenue walks away.</p></div>
+  </div>
+  <div class="foot"><span><b>Sangam</b>: the problem, and how we solve it</span><span>3 / 8</span></div>
+</section>
+
+<!-- 4 THE IDEA -->
+<section class="page">
+  <div class="kick">The idea</div>
+  <h1>Products are parts. <span class="b2">Solutions are recipes.</span></h1>
+  <p class="lede">A recipe lists the roles a solution needs. When an account already buys part of a recipe from CNL, the missing roles are a sales opportunity with a reason behind it. Sangam raises them as one solution, with one owner, before a competitor fills them.</p>
+  <div class="g46">
+    <div>
+      <figure style="width:52mm;margin:0 auto"><!--@ring--></figure>
+      <div class="stat rule-top mt" style="text-align:left"><div class="v g">₹32.9 lakh</div><p>Smart lab gap at Shree Infotech: interactive panels, Wi-Fi access points and AMC for twelve labs. <b>69%</b> chance to win within 90 days. <span class="lb sim">Simulated</span></p></div>
+    </div>
+    <div>
+      <table>
+        <thead><tr><th style="width:30mm">Recipe</th><th>Core pieces</th></tr></thead>
+        <tbody>
+          <tr><td><b>Smart lab</b></td><td>Interactive flat panels, desktops or laptops, Wi-Fi access points, structured cabling, AMC</td></tr>
+          <tr><td><b>Surveillance site</b></td><td>IP cameras, network video recorders, video management software, network switches</td></tr>
+          <tr><td><b>Hybrid office</b></td><td>Laptops, Microsoft 365 licences, Wi-Fi access points, firewalls, endpoint security</td></tr>
+          <tr><td><b>Server room</b></td><td>Servers, storage arrays, UPS systems, racks, network switches</td></tr>
+          <tr><td><b>Retail store</b></td><td>Desktops or laptops, printers, IP cameras, Wi-Fi access points, UPS systems</td></tr>
+          <tr><td><b>Campus Wi-Fi</b></td><td>Wi-Fi access points, network switches, structured cabling, firewalls</td></tr>
+        </tbody>
+      </table>
+      <p class="small mt">The six recipes in our synthetic world. On CNL's data, the engine mines its own recipe book from invoices, and the Solutions team approves every recipe before it is used.</p>
+    </div>
+  </div>
+  <div class="hr"></div>
+  <h2 class="mb">Three kinds of opportunity, one ranked list</h2>
+  <div class="g3">
+    <div class="item"><h3><span class="dot" style="background:var(--it)"></span>Next product</h3><p>What will this account buy in the next 90 days that it doesn't buy from CNL today?</p></div>
+    <div class="item"><h3><span class="dot" style="background:var(--gold)"></span>Solution gap</h3><p>Which recipe is half bought, and which pieces are still missing?</p></div>
+    <div class="item"><h3><span class="dot" style="background:var(--svc)"></span>Renewal and annuity</h3><p>What can become recurring revenue this quarter: AMC, monitoring, licences?</p></div>
+  </div>
+  <div class="panel mt">
+    <p style="margin:0">All three land in one list per salesperson, ordered by <b>expected margin</b>: the calibrated chance to win multiplied by the margin. Each rep gets at most ten a day, so the list stays short enough to act on.</p>
+  </div>
+  <div class="foot"><span><b>Sangam</b>: the problem, and how we solve it</span><span>4 / 8</span></div>
+</section>
+
+<!-- 5 THE LOOP -->
+<section class="page">
+  <div class="kick">Our answer</div>
+  <h1>Five steps, one loop. <span class="b2">From a signal in the data to closed revenue.</span></h1>
+  <figure style="margin:2mm 0 1mm"><!--@loop--></figure>
+  <div class="g5">
+    <div><h3>Unify</h3><p class="small gold" style="margin-bottom:1.4mm">Brief point 1</p><p>One account per customer across every division, matched on GSTIN, PAN and name.</p></div>
+    <div><h3>Detect</h3><p class="small gold" style="margin-bottom:1.4mm">Brief point 2</p><p>Three detectors find next products, half-bought solutions and renewals, each with a calibrated chance to win.</p></div>
+    <div><h3>Route</h3><p class="small gold" style="margin-bottom:1.4mm">Brief point 3</p><p>Every opportunity gets one owner and a clock. Overlaps between divisions merge into one, with a credit split.</p></div>
+    <div><h3>Work</h3><p class="small gold" style="margin-bottom:1.4mm">Brief point 4</p><p>Reps see ten a day, inside the CRM and a WhatsApp digest. Sales heads see every clock on one screen.</p></div>
+    <div><h3>Prove</h3><p class="small gold" style="margin-bottom:1.4mm">Brief point 5</p><p>A six-month pilot against a matched control, with the stop rule written down first.</p></div>
+  </div>
+  <div class="panel mt2">
+    <h3>Runs on what CNL already has</h3>
+    <div style="margin:2.4mm 0 1mm"><span class="pill">Business Central ERP</span><span class="pill">CRM</span><span class="pill">GST e-invoices</span><span class="pill">WhatsApp</span><span class="pill">10,000+ channel partners</span></div>
+    <p style="margin:0">Read-only data first. Reps keep the tools they use today; Sangam adds a ranked list and a reason to call.</p>
+  </div>
+  <h2 class="mt2 mb">What makes it different</h2>
+  <div class="g3">
+    <div class="item"><h3>It explains itself</h3><p>Every reason shows where it came from: a tender notice, CNL's own invoices. Switch a reason off and the model re-scores the account live, so a rep can see what that reason was worth.</p></div>
+    <div class="item"><h3>The recipe book writes itself</h3><p>Recipes are mined from invoice history, then approved by people. A new product line needs no new rules, only new invoices.</p></div>
+    <div class="item"><h3>It grows with accounts, not people</h3><p>On one desktop, 40,000 accounts are scored and routed in 24 seconds, every night. The same 40 reps each still get a top ten. <span class="lb sim">Measured, synthetic</span></p></div>
+  </div>
+  <div class="foot"><span><b>Sangam</b>: the problem, and how we solve it</span><span>5 / 8</span></div>
+</section>
+
+<!-- 6 WHO GETS WHAT -->
+<section class="page">
+  <div class="kick">Who gets what</div>
+  <h1>Four people, one engine. <span class="b2">Each sees what they need to act.</span></h1>
+  <div class="g64">
+    <img class="shot" src="img/shot-rep.jpg" alt="Priya's day: nine opportunities ranked, with the Smart lab gap at Shree Infotech first">
+    <div>
+      <h2>The salesperson</h2>
+      <p>At 9 a.m. Priya sees her opportunities, ranked by expected margin. Each one says why: the tender, what the account already buys, which pieces are missing. A draft bill of materials is ready.</p>
+      <p>One tap accepts, drafts a quote, or says <b>Not now</b> with a reason. The same top three arrive as a WhatsApp digest.</p>
+    </div>
+  </div>
+  <div class="g64 mt">
+    <img class="shot" src="img/shot-head.jpg" alt="The sales head's region view: every open opportunity with its clock">
+    <div>
+      <h2>The sales head</h2>
+      <p>Every open opportunity in the region, with its clock. A reminder goes to the owner after 48 hours, the sales head sees it after 5 days, and it moves to a colleague after 10.</p>
+      <p>Overlaps between divisions are already merged. Capacity is a setting: ten a day per rep, whatever the number of accounts.</p>
+    </div>
+  </div>
+  <p class="small" style="margin-top:2mm">Screens from the working prototype, on synthetic data. Try it at sangam-prototype-omega.vercel.app</p>
+  <div class="g2 mt">
+    <div class="item">
+      <h2>CNL leadership</h2>
+      <p>Growth without adding headcount. Every 1% more revenue from customers CNL already serves is about <b>₹27 crore a year</b>. <span class="lb ill">Arithmetic: 1% of FY26 revenue</span></p>
+      <p>One number to steer by: how many accounts start buying a category they never bought from CNL.</p>
+    </div>
+    <div class="item">
+      <h2>Channel partners</h2>
+      <p>A partner edition shows each partner the gaps in its own customers. Recipes are shared; customers never are.</p>
+      <p>When a partner serves an account, Sangam routes the opportunity through that partner, with the partner credited. CNL never sells around them.</p>
+    </div>
+  </div>
+  <div class="foot"><span><b>Sangam</b>: the problem, and how we solve it</span><span>6 / 8</span></div>
+</section>
+
+<!-- 7 PROOF AND ASK -->
+<section class="page">
+  <div class="kick">Proof</div>
+  <h1>Six months, 300 accounts against 300. <span class="b2">The stop rule is written before we start.</span></h1>
+  <div class="g46">
+    <div>
+      <figure><!--@dots--></figure>
+      <div class="item mt"><h3>Month 1: unify</h3><p>Two regions, two divisions. Accounts paired on segment and past revenue, then split into the two groups.</p></div>
+      <div class="item"><h3>Month 2: shadow mode</h3><p>Sangam runs beside the reps. Nobody acts on it yet; we check the lists make sense.</p></div>
+      <div class="item"><h3>Months 3 to 6: live</h3><p>Reps work the list. We measure both groups the same way.</p></div>
+    </div>
+    <div>
+      <div class="g2" style="gap:5mm">
+        <div class="stat rule-top"><div class="v g">+15%</div><p>more accounts buying a new category. The go-or-stop metric.</p></div>
+        <div class="stat rule-top"><div class="v">2×</div><p>solution deals spanning three or more divisions</p></div>
+        <div class="stat rule-top"><div class="v">30%</div><p>of hardware deals carry AMC or SaaS</p></div>
+        <div class="stat rule-top"><div class="v">₹</div><p>attributed through a holdout of raised opportunities</p></div>
+      </div>
+      <p class="mt"><span class="lb tgt">Targets</span></p>
+      <h3 class="mt">Why accounts, not rupees</h3>
+      <p>We ran the pilot 2,000 times on the synthetic accounts before asking for it. Rupees per account swing so much that a real +20% lift shows up only one time in five. A +15% rise in accounts buying a new category is caught four times in five. So that is the go-or-stop metric. Rupees are measured through a holdout: a share of raised opportunities is withheld, and the difference in conversion is Sangam's effect. <span class="lb sim">Simulated</span></p>
+    </div>
+  </div>
+  <div class="g3 mt">
+    <div class="item"><h3 style="color:var(--net)">Scale</h3><p>The new-category lift is proven at month 6 and reps work the list: roll out to every region.</p></div>
+    <div class="item"><h3 style="color:var(--goldt)">Iterate</h3><p>Lift is positive but not yet proven: fix the data or the recipes, run three more months.</p></div>
+    <div class="item"><h3 style="color:var(--sur)">Stop</h3><p>No lift by month 4, when a real +20% would already show, or reps ignore the list.</p></div>
+  </div>
+  <div class="panel dark mt">
+    <h2 style="color:var(--rink)">Our ask: six months, two regions, read-only data.</h2>
+    <div class="g3" style="margin-top:3mm">
+      <div><b>Week 4</b><p style="margin:1mm 0 0">Backtest on CNL's own data, with the same test we ran on synthetic data.</p></div>
+      <div><b>Month 2</b><p style="margin:1mm 0 0">Shadow mode beside the reps.</p></div>
+      <div><b>Month 6</b><p style="margin:1mm 0 0">Scale or stop, by the written rule.</p></div>
+    </div>
+  </div>
+  <div class="foot"><span><b>Sangam</b>: the problem, and how we solve it</span><span>7 / 8</span></div>
+</section>
+
+<!-- 8 TRUST -->
+<section class="page">
+  <div class="kick">Trust</div>
+  <h1>Built inside the rules. <span class="b2">Honest about what isn't proven yet.</span></h1>
+  <div class="g3">
+    <div class="item"><h3>DPDP Act 2023</h3><p>Contacts are personal data: used for one purpose, kept to a minimum, stored in India, deletable.</p></div>
+    <div class="item"><h3>Competition Act 2002</h3><p>One partner's prices and margins are never shown to another partner.</p></div>
+    <div class="item"><h3>OEM deal registration</h3><p>Routing will check registered deals before it assigns anyone. A design rule, not yet in the prototype.</p></div>
+    <div class="item"><h3>CNL's own data only</h3><p>Its invoices, CRM and public signals such as tender awards. No bought data.</p></div>
+    <div class="item"><h3>People decide</h3><p>The model suggests; a person acts. Nothing goes to a customer without one, and every action leaves a receipt.</p></div>
+    <div class="item"><h3>Same rules for every partner</h3><p>Routing rules are written down and can be audited.</p></div>
+  </div>
+  <div class="hr"></div>
+  <div class="g2">
+    <div>
+      <h2>What the prototype has shown</h2>
+      <ul class="ticks mt">
+        <li>8,113 customer records from five divisions merged into 2,033 accounts (the true count is 2,000), with 99.94% of merges correct.</li>
+        <li>Each rep's top ten turned into a purchase <b>1.8 times</b> as often as the best rule of thumb, on months the model never saw.</li>
+        <li>The recipe miner found all six recipes hidden in the data, from invoice lines alone.</li>
+        <li>40,000 accounts scored and routed in 24 seconds on one desktop, with the same 40 reps.</li>
+      </ul>
+      <p class="mt"><span class="lb sim">Simulated</span> on 36 months of synthetic data for 2,000 accounts.</p>
+    </div>
+    <div>
+      <h2>What it hasn't shown yet</h2>
+      <ul class="ticks grey mt">
+        <li><b>Accuracy on CNL's customers.</b> Every model number is on synthetic data. That is why the first ask is a four-week backtest on read-only CNL data.</li>
+        <li><b>CNL's real recipes.</b> On CNL data, the miner proposes and the Solutions team approves every recipe.</li>
+        <li><b>True wallet share.</b> Nobody sees competitors' invoices, so it is an estimate. The stop rule needs no estimate.</li>
+        <li><b>Integration.</b> The prototype is standalone. Read-only exports come first; write-back only after shadow mode.</li>
+        <li><b>Adoption.</b> If reps ignore the list, nothing else matters. That is part of the stop rule.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="hr"></div>
+  <p class="small"><b>Sources.</b> 1. CNL board meeting outcome, 14 May 2026: FY26 consolidated revenue from operations ₹2,69,977.25 lakh, FY25 ₹1,77,447.71 lakh (NSE). 2. CNL Annual Report 2025-26: 26+ brands, 5,000+ products, 10,000+ channel partners (BSE). 3. CNL Annual Report 2024-25: ERP moved to Microsoft Business Central (NSE). 4. CNL Q2 FY27 investor presentation, 28 Oct 2026: about ₹6,000 Cr revenue target by FY29 (BSE). 5. Digital Personal Data Protection Act 2023; Competition Act 2002.</p>
+  <p class="small"><b>Labels.</b> Sourced: from the cited source. Simulated: measured by our prototype on synthetic data. Target: what the pilot must show. Illustrative: an example account.</p>
+  <div class="foot"><span><b>Sangam</b>: the problem, and how we solve it</span><span>8 / 8</span></div>
+</section>
+
+</body>
+</html>

@@ -1,0 +1,6 @@
+[
+  {"local": "assets/cover.jpg", "raw": "assets/raw/nehru.jpg", "title": "Nehru place market", "artist": "Saikatghosh1998", "license": "CC BY-SA 4.0", "source_url": "https://commons.wikimedia.org/wiki/File:Nehru_place_market.jpg", "used_on": [1]},
+  {"local": "assets/street.jpg", "raw": "assets/raw/lamington_cd.jpg", "title": "Lamington Road street view", "artist": "Cory Doctorow", "license": "CC BY-SA 2.0", "source_url": "https://commons.wikimedia.org/wiki/File:Lamington_Road_street_view.jpg", "used_on": [2]},
+  {"local": "assets/lab.jpg", "raw": "assets/raw/complab2.jpg", "title": "Computer Laboratory", "artist": "Kiruthikapalani", "license": "CC BY-SA 4.0", "source_url": "https://commons.wikimedia.org/wiki/File:Computer_Laboratory.jpg", "used_on": [5]},
+  {"local": "assets/rack.jpg", "raw": "assets/raw/wmservers.jpg", "title": "Wikimedia Servers-0001 42", "artist": "Helpameout", "license": "CC BY-SA 3.0", "source_url": "https://commons.wikimedia.org/wiki/File:Wikimedia_Servers-0001_42.jpg", "used_on": [14]}
+]

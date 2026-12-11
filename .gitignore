@@ -1,0 +1,21 @@
+# secrets and local links: never commit
+.env
+.env.*
+**/.env*
+.vercel/
+**/.vercel/
+
+# Python
+__pycache__/
+*.pyc
+
+# generated QA renders and temp files (rebuilt by the build scripts)
+finale/qa/
+deck/qa/
+finale/docs/_*.html
+
+# OS and editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

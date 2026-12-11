@@ -1,0 +1,16 @@
+.env
+.env.*
+.gitignore
+.vercelignore
+index-v1-plain.html
+fonts/fonts.css
+fonts/frx.css
+fonts/Fraunces-latin.woff2
+fonts/Fraunces-latin-ext.woff2
+fonts/FrauncesX-italic-latin.woff2
+fonts/FrauncesX-italic-latin-ext.woff2
+fonts/FrauncesX-normal-latin.woff2
+fonts/FrauncesX-normal-latin-ext.woff2
+fonts/HankenGrotesk-latin.woff2
+fonts/HankenGrotesk-latin-ext.woff2
+fonts/Tiro-sangam.woff2

@@ -1,0 +1,109 @@
+{
+ "note": "ALL DATA SYNTHETIC; timings are real wall-clock measurements of the full SANGAM pipeline.",
+ "machine": {
+  "cpu": "AMD Ryzen 5 7600X 6-Core Processor",
+  "logical_cpus": 12,
+  "ram_gb": 31.1,
+  "os": "Windows-10",
+  "python": "3.10.0",
+  "lightgbm_threads": 4
+ },
+ "runs": [
+  {
+   "scale": 1.0,
+   "accounts": 2000,
+   "division_records": 8113,
+   "invoice_lines": 71011,
+   "signals": 24037,
+   "scored_rows": 27665,
+   "opportunities": 5529,
+   "reps": 40,
+   "seconds": {
+    "generate": 2.1,
+    "unify": 1.08,
+    "features": 0.49,
+    "train_validate": 2.18,
+    "nightly_score_route": 1.05
+   },
+   "pipeline_seconds": 4.8,
+   "peak_memory_gb": 0.56
+  },
+  {
+   "scale": 2.5,
+   "accounts": 5000,
+   "division_records": 20353,
+   "invoice_lines": 182158,
+   "signals": 60766,
+   "scored_rows": 68396,
+   "opportunities": 13701,
+   "reps": 40,
+   "seconds": {
+    "generate": 5.49,
+    "unify": 6.77,
+    "features": 1.12,
+    "train_validate": 6.28,
+    "nightly_score_route": 2.53
+   },
+   "pipeline_seconds": 16.69,
+   "peak_memory_gb": 1.14
+  },
+  {
+   "scale": 5.0,
+   "accounts": 10000,
+   "division_records": 40649,
+   "invoice_lines": 359897,
+   "signals": 120199,
+   "scored_rows": 137846,
+   "opportunities": 26676,
+   "reps": 40,
+   "seconds": {
+    "generate": 12.27,
+    "unify": 32.05,
+    "features": 2.49,
+    "train_validate": 15.6,
+    "nightly_score_route": 6.37
+   },
+   "pipeline_seconds": 56.5,
+   "peak_memory_gb": 2.11
+  },
+  {
+   "scale": 10.0,
+   "accounts": 20000,
+   "division_records": 81186,
+   "invoice_lines": 721820,
+   "signals": 240110,
+   "scored_rows": 274714,
+   "opportunities": 53793,
+   "reps": 40,
+   "seconds": {
+    "generate": 28.62,
+    "unify": 154.53,
+    "features": 5.16,
+    "train_validate": 47.65,
+    "nightly_score_route": 12.45
+   },
+   "pipeline_seconds": 219.79,
+   "peak_memory_gb": 4.11
+  },
+  {
+   "scale": 20.0,
+   "accounts": 40000,
+   "division_records": 162895,
+   "invoice_lines": 1444226,
+   "signals": 482780,
+   "scored_rows": 549469,
+   "opportunities": 108811,
+   "reps": 40,
+   "seconds": {
+    "generate": 64.34,
+    "unify": 702.38,
+    "features": 9.35,
+    "train_validate": 99.8,
+    "nightly_score_route": 23.53
+   },
+   "pipeline_seconds": 835.07,
+   "peak_memory_gb": 8.1
+  }
+ ],
+ "measured": "2026-12-09"
+}

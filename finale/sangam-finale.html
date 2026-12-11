@@ -1,0 +1,891 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>SANGAM · Creative Newtech finale · Team ALL STARS</title>
+<meta name="author" content="Team ALL STARS">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..800;1,9..144,300..800&family=Hanken+Grotesk:ital,wght@0,400;0,500;0,600;0,700;0,800;1,500&family=Tiro+Devanagari+Hindi&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600;700&family=Noto+Serif:wght@500;600&text=%E2%82%B9%E2%86%92%E2%89%A5%E2%89%A4%C3%97%E2%88%92%E2%9C%93%E2%86%BB&display=swap">
+<style>
+/* SANGAM finale. World: a confluence. Five division ledgers are five streams; the unified account is the gold stream.
+   COLOUR = MEANING
+   --gold        SANGAM itself: the unified account, its output, its ask
+   --it/net/sur/dc/svc   one hue per CNL division, identical on every slide and in the app
+   --crit        escalated, overdue            --mute  baselines, context */
+:root{
+  --river:#0C1F2B; --river2:#11293A; --deep:#08161F; --line:#24404F; --ink:#F2F4F0; --soft:#B9C7CC; --mute:#7E949D;
+  --silt:#ECEEE8; --sink:#0C1F2B; --ssoft:#3F5560; --smute:#6F838B; --sline:#D2D8D2; --card:#FFFFFF;
+  --gold:#E9B23F; --gold2:#F5CF77; --golds:#A87708; --gold-ink:#1A1405;
+  --it:#78A9FF; --net:#3FC1B0; --sur:#F2836B; --dc:#B192FF; --svc:#9AD26E;
+  --itd:#2F6FDB; --netd:#11907F; --surd:#D2533A; --dcd:#7A55E0; --svcd:#4C9A2C;
+  --crit:#EF5B4F; --ok:#5BD69A;
+  --disp:"Fraunces","Noto Serif",Georgia,serif;
+  --body:"Hanken Grotesk","Noto Sans",system-ui,sans-serif;
+  --deva:"Tiro Devanagari Hindi","Fraunces",serif;
+}
+@page{size:1280px 720px;margin:0}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#3a4448}
+body{counter-reset:pg;font-family:var(--body);color:var(--ink);-webkit-print-color-adjust:exact;print-color-adjust:exact;font-kerning:normal}
+.s{width:1280px;height:720px;position:relative;overflow:hidden;background:var(--river);counter-increment:pg;break-after:page;page-break-after:always;padding:58px 72px 0}
+.s.light{background:var(--silt);color:var(--sink)}
+@media screen{.s{margin:0 auto 18px}}
+.tag{font:600 14px/1 var(--body);color:var(--gold);letter-spacing:.01em}
+.light .tag{color:var(--golds)}
+h1{font:500 52px/1.02 var(--disp);letter-spacing:-.018em;margin-top:16px;max-width:980px;font-optical-sizing:auto}
+h1 .b2{display:block;color:var(--soft)}
+.light h1 .b2{color:var(--smute)}
+.foot{position:absolute;left:72px;right:72px;bottom:24px;display:flex;justify-content:space-between;font:500 12px/1 var(--body);color:var(--mute)}
+.light .foot{color:var(--smute)}
+.pn::after{content:counter(pg,decimal-leading-zero) " / " var(--total,"15")}
+.lb{display:inline-flex;align-items:center;gap:6px;font:600 11px/1 var(--body);letter-spacing:.02em;padding:5px 9px 5px 8px;border-radius:20px;border:1px solid rgba(185,199,204,.5);color:var(--soft);white-space:nowrap;vertical-align:middle}
+.lb::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor;opacity:.8}
+.lb.sim{color:var(--it);border-color:rgba(120,169,255,.55)}
+.lb.tgt{color:var(--gold);border-color:rgba(233,178,63,.55)}
+.light .lb{color:var(--ssoft);border-color:rgba(63,85,96,.45)}
+.light .lb.sim{color:var(--itd);border-color:rgba(47,111,219,.5)}
+.light .lb.tgt{color:var(--golds);border-color:rgba(168,119,8,.5)}
+.photo{position:absolute;inset:0;overflow:hidden}
+.photo img{width:100%;height:100%;object-fit:cover;display:block}
+.credit{position:absolute;right:16px;bottom:10px;font:500 9px/1 var(--body);color:rgba(242,244,240,.55);z-index:4}
+.num{font-family:var(--disp);font-variant-numeric:lining-nums tabular-nums}
+.d-it{color:var(--it)} .d-net{color:var(--net)} .d-sur{color:var(--sur)} .d-dc{color:var(--dc)} .d-svc{color:var(--svc)}
+.z{position:relative;z-index:3}
+.foot.z{position:absolute}
+.veil{position:absolute;inset:0;z-index:1;pointer-events:none}
+
+/* 01 COVER */
+.cover{padding:0;background:radial-gradient(900px 420px at 60% 78%,rgba(233,178,63,.16),transparent 70%),var(--river)}
+.cover .photo{opacity:.55}
+.cover .top{position:absolute;left:72px;right:72px;top:46px;display:flex;justify-content:space-between;font:500 14px/1.3 var(--body);color:var(--soft);z-index:3}
+.cover .top b{color:var(--ink);font-weight:600}
+.cover .deva{position:absolute;left:76px;top:132px;font:400 40px/1 var(--deva);color:var(--gold);z-index:3}
+.cover .word{position:absolute;left:66px;top:150px;font:600 196px/1 var(--disp);letter-spacing:-.035em;color:var(--ink);z-index:3}
+.cover .tagline{position:absolute;left:76px;top:362px;font:italic 400 42px/1.05 var(--disp);color:var(--ink);z-index:3}
+.cover .tagline span{color:var(--gold2)}
+.cover svg.streams{position:absolute;left:0;top:438px;width:1280px;height:200px;z-index:2}
+.cover .bottom{position:absolute;left:72px;right:72px;bottom:38px;display:flex;justify-content:space-between;align-items:flex-end;font:500 14px/1.45 var(--body);color:var(--soft);z-index:3}
+.cover .bottom b{display:block;font:600 19px/1.2 var(--body);color:var(--ink)}
+.cover .bottom .r{text-align:right}
+.cover .final{display:inline-block;background:var(--gold);color:var(--gold-ink);font:700 13px/1 var(--body);padding:7px 12px;border-radius:20px;margin-bottom:10px}
+
+/* 02 HOOK */
+.hook .photo img{object-position:70% 50%}
+.hook h1{max-width:1120px}
+.hook .nums{position:absolute;left:72px;top:348px;display:flex;align-items:flex-end;gap:0}
+.hook .n{width:500px}
+.hook .n .v{font:500 112px/.9 var(--disp);letter-spacing:-.03em;color:var(--ink)}
+.hook .n .v small{font-size:50px;letter-spacing:-.01em;color:var(--soft);margin-left:6px}
+.hook .n.g .v{color:var(--gold)}
+.hook .n.g .v small{color:var(--gold2)}
+.hook .n .l{font:500 18px/1.35 var(--body);color:var(--soft);margin-top:14px}
+.hook .n .l b{color:var(--ink);font-weight:600}
+.hook svg.arc{position:absolute;left:356px;top:262px;width:200px;height:120px}
+.hook .ctx{position:absolute;left:72px;bottom:70px;display:flex;gap:42px;align-items:center;font:500 16px/1.3 var(--body);color:var(--soft)}
+.hook .ctx b{font:500 30px/1 var(--disp);color:var(--ink);margin-right:8px}
+
+/* 03 PROBLEM */
+.prob .board{position:absolute;left:72px;right:72px;top:236px;height:330px}
+.prob .divs{position:absolute;left:0;top:0;width:350px;display:grid;gap:10px}
+.prob .dv{background:var(--card);border:1px solid var(--sline);border-left:5px solid;border-radius:6px;padding:12px 16px;display:flex;justify-content:space-between;align-items:baseline}
+.prob .dv .k{font:600 13px/1.2 var(--body);color:var(--smute)}
+.prob .dv .n{font:500 22px/1 var(--disp);color:var(--sink);text-align:right}
+.prob .dv .n.none{color:#9AA8AD;font-style:italic}
+.prob svg.ties{position:absolute;left:350px;top:0;width:240px;height:330px}
+.prob .acct{position:absolute;left:590px;top:0;width:546px;height:318px;border:2px dashed var(--golds);border-radius:12px;padding:22px 26px;background:rgba(233,178,63,.07)}
+.prob .acct .who{font:600 14px/1.3 var(--body);color:var(--smute)}
+.prob .acct .who b{color:var(--sink)}
+.prob .acct .what{font:500 38px/1.04 var(--disp);letter-spacing:-.015em;margin-top:10px;color:var(--sink)}
+.prob .acct .roles{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.role{display:inline-flex;align-items:center;gap:8px;font:600 14px/1 var(--body);padding:9px 12px;border-radius:24px;background:var(--card);border:1px solid var(--sline);color:var(--sink)}
+.role i{width:9px;height:9px;border-radius:50%}
+.prob .acct .lb{position:absolute;right:20px;top:20px}
+.prob .acct .own{position:absolute;left:26px;bottom:22px;font:500 14px/1.3 var(--body);color:var(--smute)}
+.prob .causes{position:absolute;left:72px;right:72px;bottom:64px;display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.prob .causes div{font:500 16px/1.35 var(--body);color:var(--ssoft);padding-top:12px;border-top:2px solid var(--sink)}
+.prob .causes b{display:block;font:500 22px/1.1 var(--disp);color:var(--sink);margin-bottom:4px}
+
+/* 04 IDEA */
+.idea svg.ring{position:absolute;left:0;top:226px;width:600px;height:420px}
+.idea .side{position:absolute;left:600px;top:250px;width:608px}
+.idea .side p{font:500 20px/1.45 var(--body);color:var(--soft);max-width:560px}
+.idea .side p b{color:var(--ink);font-weight:600}
+.idea .gap{margin-top:30px;display:flex;align-items:flex-end;gap:22px;padding-top:24px;border-top:1px solid var(--line)}
+.idea .gap .v{font:500 84px/.9 var(--disp);letter-spacing:-.03em;color:var(--gold);white-space:nowrap}
+.idea .gap .v small{font-size:36px;letter-spacing:0;color:var(--gold2)}
+.idea .gap .l{font:500 16px/1.4 var(--body);color:var(--soft);padding-bottom:6px}
+.idea .gap .l b{color:var(--ink);font-weight:600}
+.idea .recipes{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
+.idea .recipes span{font:600 13px/1 var(--body);padding:8px 12px;border-radius:20px;border:1px solid var(--line);color:var(--soft)}
+.idea .recipes span.on{background:var(--gold);border-color:var(--gold);color:var(--gold-ink)}
+
+/* 05 APPROACH */
+.appr svg.flow{position:absolute;left:0;top:250px;width:1280px;height:140px}
+.appr .steps{position:absolute;left:0;top:390px;width:1280px}
+.appr .st{position:absolute;width:196px;transform:translateX(-50%);text-align:center}
+.appr .st .bp{font:600 12.5px/1 var(--body);color:var(--smute)}
+.appr .st h3{font:500 34px/1 var(--disp);letter-spacing:-.01em;margin-top:8px}
+.appr .st p{font:500 15px/1.35 var(--body);color:var(--ssoft);margin-top:8px}
+.appr .runs{position:absolute;left:72px;right:72px;bottom:64px;display:flex;align-items:center;gap:14px;font:500 15px/1.3 var(--body);color:var(--ssoft);padding-top:16px;border-top:1px solid var(--sline)}
+.appr .runs b{color:var(--sink);font-weight:700}
+.appr .runs span.c{background:var(--card);border:1px solid var(--sline);border-radius:20px;padding:7px 12px;font-weight:600;color:var(--sink)}
+
+/* 06 DATA */
+.data svg.unify{position:absolute;left:0;top:226px;width:860px;height:400px}
+.data .carry{position:absolute;right:72px;top:236px;width:290px}
+.data .carry h4{font:600 14px/1 var(--body);color:var(--soft);margin-bottom:6px}
+.data .carry div{padding:13px 0;border-bottom:1px solid var(--line)}
+.data .carry b{display:block;font:500 22px/1.1 var(--disp);color:var(--ink)}
+.data .carry span{font:500 14px/1.35 var(--body);color:var(--soft)}
+.data .acc{position:absolute;right:72px;bottom:64px;width:300px;font:500 14px/1.4 var(--body);color:var(--soft)}
+
+/* 07 DETECT */
+.det .rows{position:absolute;left:72px;top:232px;width:520px}
+.det .row{display:grid;grid-template-columns:46px 1fr;gap:4px 14px;padding:16px 0;border-bottom:1px solid var(--sline)}
+.det .row:first-child{border-top:2px solid var(--sink)}
+.det .row .ic{grid-row:span 2;width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;font:600 20px/1 var(--disp);color:#fff}
+.det .row h3{font:500 25px/1.05 var(--disp);color:var(--sink)}
+.det .row p{font:500 15px/1.4 var(--body);color:var(--ssoft)}
+.det .row p small{display:block;font:600 12.5px/1.3 var(--body);color:var(--smute);margin-top:4px}
+.det .rank{position:absolute;left:72px;bottom:62px;width:520px;background:var(--sink);color:var(--ink);border-radius:10px;padding:14px 20px;display:flex;align-items:center;justify-content:space-between}
+.det .rank b{font:500 24px/1 var(--disp);white-space:nowrap}
+.det .rank b i{font-style:italic;color:var(--gold)}
+.det .rank span{font:500 13px/1.3 var(--body);color:var(--soft);text-align:right}
+.det .why{position:absolute;right:72px;top:222px;width:520px;background:var(--card);border:1px solid var(--sline);border-radius:12px;padding:18px 22px 16px;box-shadow:0 18px 40px -26px rgba(12,31,43,.45)}
+.det .why .k{font:600 13px/1.3 var(--body);color:var(--smute)}
+.det .why .t{font:500 26px/1.1 var(--disp);color:var(--sink);margin-top:6px}
+.det .why .p{display:flex;align-items:baseline;gap:10px;margin-top:8px}
+.det .why .p .v{font:500 50px/.9 var(--disp);color:var(--sink);letter-spacing:-.02em}
+.det .why .p span{font:500 14px/1.3 var(--body);color:var(--smute)}
+.det .bars{margin-top:8px}
+.det .bar{display:grid;grid-template-columns:1fr 100px;gap:12px;align-items:center;padding:6px 0;border-top:1px solid #E6EAE5}
+.det .bar span{font:500 13.5px/1.3 var(--body);color:var(--sink)}
+.det .bar i{display:block;height:10px;border-radius:5px;background:var(--gold);justify-self:end}
+.det .why .lb{margin-top:10px}
+
+/* 08 ROUTE */
+.route svg.life{position:absolute;left:0;top:226px;width:1280px;height:220px}
+.route .rules{position:absolute;left:72px;right:72px;bottom:64px;display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.route .rules div{padding:18px 20px;border-radius:10px;background:var(--river2);border:1px solid var(--line)}
+.route .rules b{display:block;font:500 25px/1.05 var(--disp);color:var(--ink)}
+.route .rules p{font:500 15px/1.4 var(--body);color:var(--soft);margin-top:8px}
+
+/* 09/10 PRODUCT SCREENS */
+.scr .browser{position:absolute;right:48px;top:96px;width:830px;border-radius:12px;overflow:hidden;background:#071219;box-shadow:0 40px 80px -30px rgba(0,0,0,.75),0 0 0 1px rgba(255,255,255,.08)}
+.scr .browser .bar{height:30px;background:#10222E;border-bottom:1px solid rgba(238,241,236,.08);display:flex;align-items:center;gap:7px;padding:0 12px}
+.scr .browser .bar i{width:10px;height:10px;border-radius:50%;background:#2A4656}
+.scr .browser .bar span{margin-left:14px;flex:1;height:18px;border-radius:9px;background:#071219;font:500 10.5px/18px var(--body);color:#6E848D;padding-left:10px}
+.scr .browser img{display:block;width:100%}
+.scr .copy{position:absolute;left:64px;top:58px;width:320px}
+.scr .copy h1{font-size:38px;max-width:320px}
+.scr .beats{margin-top:26px;display:grid;gap:4px}
+.scr .beat{display:grid;grid-template-columns:34px 1fr;gap:12px;padding:13px 0;border-top:1px solid var(--line)}
+.scr .beat .n{width:30px;height:30px;border-radius:50%;background:var(--gold);color:var(--gold-ink);font:700 14px/30px var(--body);text-align:center}
+.scr .beat b{display:block;font:600 17px/1.25 var(--body);color:var(--ink)}
+.scr .beat p{font:500 14.5px/1.4 var(--body);color:var(--soft);margin-top:3px}
+.scr .pin{position:absolute;width:30px;height:30px;border-radius:50%;background:var(--gold);color:var(--gold-ink);font:700 14px/30px var(--body);text-align:center;box-shadow:0 0 0 5px rgba(233,178,63,.28);z-index:5}
+.scr .live{position:absolute;left:402px;top:662px;font:500 14px/1.4 var(--body);color:var(--soft);width:760px}
+.scr .live b{color:var(--ink)}
+
+/* 11 PROOF */
+.proof .chart{position:absolute;left:72px;top:250px;width:660px}
+.proof .chart .k{font:600 14px/1.3 var(--body);color:var(--soft)}
+.proof .hb{display:grid;grid-template-columns:190px 1fr;gap:16px;align-items:center;margin-top:18px}
+.proof .hb .n{font:600 16px/1.2 var(--body);color:var(--ink)}
+.proof .hb .n small{display:block;font:500 13px/1.3 var(--body);color:var(--mute);margin-top:2px}
+.proof .hb .t{display:flex;align-items:center;gap:12px}
+.proof .hb .t i{display:block;height:34px;border-radius:4px;background:#3B5562}
+.proof .hb .t span{font:500 30px/1 var(--disp);color:var(--ink)}
+.proof .hb.me .t i{background:var(--gold)}
+.proof .hb.me .t span{color:var(--gold)}
+.proof .lift{position:absolute;right:72px;top:232px;width:400px}
+.proof .lift .v{font:500 150px/.85 var(--disp);letter-spacing:-.04em;color:var(--gold)}
+.proof .lift p{font:500 18px/1.4 var(--body);color:var(--soft);margin-top:12px}
+.proof .lift p b{color:var(--ink);font-weight:600}
+.proof .more{position:absolute;left:72px;right:72px;bottom:96px;display:grid;grid-template-columns:repeat(4,1fr);gap:22px;border-top:1px solid var(--line);padding-top:16px}
+.proof .more div{font:500 14px/1.35 var(--body);color:var(--soft)}
+.proof .more b{display:block;font:500 34px/1 var(--disp);color:var(--ink);margin-bottom:6px}
+.proof .more b small{font:500 15px/1 var(--body);color:var(--mute);margin-left:4px}
+.proof .note{position:absolute;left:72px;right:72px;bottom:54px;display:flex;gap:12px;align-items:center;font:500 13.5px/1.35 var(--body);color:var(--mute)}
+
+/* 12 PILOT */
+.pilot .groups{position:absolute;left:72px;top:238px;display:flex;gap:30px}
+.pilot .grp .k{font:600 14px/1.3 var(--body);color:var(--sink);margin-top:12px}
+.pilot .grp .k span{display:block;font-weight:500;color:var(--smute)}
+.pilot .tl{position:absolute;left:72px;top:470px;width:470px}
+.pilot .tl .r{display:grid;grid-template-columns:1fr 1fr 4fr;gap:4px}
+.pilot .tl .r div{height:40px;border-radius:4px;display:flex;align-items:center;padding-left:10px;font:600 13px/1.1 var(--body)}
+.pilot .tl .m{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;margin-top:6px;font:600 12px/1 var(--body);color:var(--smute)}
+.pilot .kpis{position:absolute;right:72px;top:232px;width:560px;display:grid;grid-template-columns:1fr 1fr;gap:0 30px}
+.pilot .kpi{padding:16px 0;border-top:1px solid var(--sline)}
+.pilot .kpi .v{font:500 54px/.95 var(--disp);letter-spacing:-.02em;color:var(--sink)}
+.pilot .kpi p{font:500 15px/1.35 var(--body);color:var(--ssoft);margin-top:6px}
+.pilot .gates{position:absolute;left:72px;right:72px;bottom:58px;display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.pilot .gate{border-radius:10px;padding:13px 16px;border:1.5px solid}
+.pilot .gate b{font:500 22px/1 var(--disp)}
+.pilot .gate p{font:500 14px/1.35 var(--body);color:var(--ssoft);margin-top:5px}
+
+/* 13 TRUST */
+.trust .tiles{position:absolute;left:72px;right:72px;top:250px;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.trust .tile{padding:18px 20px;border-radius:10px;background:var(--river2);border:1px solid var(--line);min-height:122px}
+.trust .tile .k{font:600 12.5px/1 var(--body);color:var(--gold)}
+.trust .tile b{display:block;font:500 23px/1.08 var(--disp);color:var(--ink);margin-top:8px}
+.trust .tile p{font:500 14.5px/1.38 var(--body);color:var(--soft);margin-top:6px}
+.trust .rcpt{position:absolute;left:72px;right:72px;bottom:62px;display:flex;align-items:center;gap:18px;padding:14px 18px;border-radius:10px;border:1px dashed rgba(233,178,63,.6)}
+.trust .rcpt .k{font:500 22px/1 var(--disp);color:var(--gold);white-space:nowrap}
+.trust .rcpt .chips{display:flex;gap:8px;flex-wrap:wrap}
+.trust .rcpt .chips span{font:600 12.5px/1 var(--body);color:var(--ink);background:rgba(255,255,255,.06);padding:7px 10px;border-radius:6px;font-variant-numeric:tabular-nums}
+
+/* 14 IMPACT */
+.impact .big{position:absolute;left:72px;top:262px}
+.impact .big .v{font:500 170px/.8 var(--disp);letter-spacing:-.045em;color:var(--gold)}
+.impact .big .v small{font-size:84px;letter-spacing:-.02em;color:var(--gold2);margin-left:8px}
+.impact .big p{font:500 19px/1.4 var(--body);color:var(--soft);margin-top:18px;max-width:520px}
+.impact .big p b{color:var(--ink);font-weight:600}
+.impact .levers{position:absolute;right:72px;top:236px;width:420px}
+.impact .lv{padding:15px 0;border-top:1px solid rgba(185,199,204,.28)}
+.impact .lv b{display:block;font:500 25px/1.05 var(--disp);color:var(--ink)}
+.impact .lv p{font:500 15px/1.4 var(--body);color:var(--soft);margin-top:5px}
+.impact .ladder{position:absolute;left:72px;right:72px;bottom:60px;display:grid;grid-template-columns:repeat(3,1fr);gap:0}
+.impact .rung{padding:14px 18px 2px 0;border-top:3px solid rgba(233,178,63,.4)}
+.impact .rung.on{border-top-color:var(--gold)}
+.impact .rung .w{font:600 13px/1 var(--body);color:var(--gold)}
+.impact .rung b{display:block;font:500 22px/1.1 var(--disp);color:var(--ink);margin-top:7px}
+.impact .rung p{font:500 14px/1.35 var(--body);color:var(--soft);margin-top:4px}
+
+/* 15 CLOSE */
+.close{background:radial-gradient(800px 380px at 82% 30%,rgba(233,178,63,.14),transparent 70%),var(--river)}
+.close h1{font-size:64px;max-width:900px;line-height:1}
+.close .plan{position:absolute;left:72px;top:330px;display:grid;grid-template-columns:repeat(3,240px);gap:26px}
+.close .plan div{padding-top:12px;border-top:2px solid var(--gold)}
+.close .plan .w{font:600 13px/1 var(--body);color:var(--gold)}
+.close .plan b{display:block;font:500 22px/1.15 var(--disp);color:var(--ink);margin-top:8px}
+.close .team{position:absolute;left:72px;top:470px;display:flex;gap:46px;align-items:flex-end}
+.close .team div{font:500 27px/1 var(--disp);color:var(--ink)}
+.close .team small{display:block;font:600 13px/1 var(--body);color:var(--soft);margin-top:8px}
+.close .team .tl{font:italic 400 27px/1 var(--disp);color:var(--gold2)}
+.close svg.streams{position:absolute;right:0;top:120px;width:420px;height:200px}
+.close .src{position:absolute;left:0;right:0;bottom:0;padding:14px 72px 26px;background:var(--deep);border-top:1px solid var(--line);font:500 10px/1.5 var(--body);color:#9AAAB0;columns:2;column-gap:34px}
+.close .src b{color:var(--ink);font-weight:700}
+/* 08 RECIPE MINER */
+.rcp svg.cst{position:absolute;left:30px;top:206px;width:640px;height:460px}
+.rcp .cst .ed{fill:none;stroke:#3B5866;stroke-linecap:round}
+.rcp .cst .ed.on{stroke:var(--gold);stroke-width:3}
+.rcp .cst text{font:600 12.5px var(--body);fill:var(--soft)}
+.rcp .cst .on text{fill:var(--ink);font-weight:700}
+.rcp .side{position:absolute;left:700px;right:72px;top:228px}
+.rcp .big{display:flex;align-items:baseline;gap:6px}
+.rcp .big .v{font:500 150px/.8 var(--disp);letter-spacing:-.04em;color:var(--gold)}
+.rcp .big .of{font:500 64px/1 var(--disp);color:var(--gold2)}
+.rcp .side p{font:500 17px/1.42 var(--body);color:var(--soft);margin-top:14px;max-width:470px}
+.rcp .side p b{color:var(--ink);font-weight:600}
+.rcp .bl{margin-top:16px;display:grid;grid-template-columns:1fr 1fr;gap:0 22px}
+.rcp .bl div{display:flex;justify-content:space-between;align-items:baseline;padding:8px 0;border-top:1px solid var(--line);font:500 15px/1.2 var(--body);color:var(--ink)}
+.rcp .bl div small{font:600 12.5px/1 var(--body);color:var(--mute)}
+.rcp .bl div.on{color:var(--gold2)}
+.rcp .bl div.nw{color:#F0A15A}
+.rcp .note{position:absolute;left:72px;right:72px;bottom:54px;display:flex;gap:12px;align-items:center;font:500 13.5px/1.35 var(--body);color:var(--mute)}
+
+/* 13 SCALE */
+.scl svg.sch{position:absolute;left:52px;top:214px;width:660px;height:400px}
+.scl .sch .gl{stroke:var(--sline)}
+.scl .sch .ax{font:600 12.5px var(--body);fill:var(--smute)}
+.scl .sch .ln{fill:none;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round}
+.scl .sch .lab{font:700 14px var(--body)}
+.scl .side{position:absolute;left:760px;right:72px;top:224px}
+.scl .big .v{font:500 120px/.85 var(--disp);letter-spacing:-.04em;color:var(--golds)}
+.scl .side p.l{font:500 17px/1.42 var(--body);color:var(--ssoft);margin-top:12px}
+.scl .side p.l b{color:var(--sink);font-weight:700}
+.scl .rows{margin-top:16px}
+.scl .rows div{padding:12px 0;border-top:1px solid var(--sline)}
+.scl .rows b{display:block;font:500 22px/1.1 var(--disp);color:var(--sink)}
+.scl .rows p{font:500 14.5px/1.38 var(--body);color:var(--ssoft);margin-top:4px}
+.scl .note{position:absolute;left:72px;right:72px;bottom:54px;display:flex;gap:12px;align-items:center;font:500 13.5px/1.35 var(--body);color:var(--smute)}
+
+/* what-if line on 07 */
+.det .wif{margin-top:8px;padding:8px 12px;border-radius:8px;background:#FBF3E0;border:1px solid #EAD6A6;font:500 14px/1.35 var(--body);color:var(--sink)}
+.det .wif b{font-weight:700}
+.pilot .pw{grid-column:1/-1;padding-top:6px;font:500 13.5px/1.4 var(--body);color:var(--ssoft)}
+</style>
+</head>
+<body>
+
+<!-- 01 COVER -->
+<section class="s cover">
+  <figure class="photo"><img src="assets/cover.jpg" alt="Nehru Place IT market, Delhi"><figcaption class="credit">Nehru Place, Delhi. Photo: Saikatghosh1998, Wikimedia Commons, CC BY-SA 4.0</figcaption></figure>
+  <div class="top"><span><b>Creative Newtech × E-Cell IIT Bombay</b><br>Problem statement 1: wallet share and solution selling</span><span style="text-align:right"><b>Final round</b><br>12 December 2026, IIT Bombay</span></div>
+  <div class="deva">संगम</div>
+  <div class="word">Sangam</div>
+  <div class="tagline">Sell the solution, <span>not the SKU.</span></div>
+  <svg class="streams" viewBox="0 0 1280 200" aria-hidden="true">
+    <defs><filter id="glow" x="-10%" y="-200%" width="120%" height="500%"><feGaussianBlur stdDeviation="5"/></filter></defs>
+    <g fill="none" stroke-linecap="round">
+      <path d="M-10 12 C 330 12, 470 104, 720 104" stroke="#78A9FF" stroke-width="2.6"/>
+      <path d="M-10 54 C 330 54, 480 104, 720 104" stroke="#3FC1B0" stroke-width="2.6"/>
+      <path d="M-10 96 C 330 96, 490 104, 720 104" stroke="#F2836B" stroke-width="2.6"/>
+      <path d="M-10 138 C 330 138, 480 104, 720 104" stroke="#B192FF" stroke-width="2.6"/>
+      <path d="M-10 180 C 330 180, 470 104, 720 104" stroke="#9AD26E" stroke-width="2.6"/>
+      <path d="M716 104 L 1290 104" stroke="#E9B23F" stroke-width="12" opacity=".55" filter="url(#glow)"/>
+      <path d="M716 104 L 1290 104" stroke="#F5CF77" stroke-width="6"/>
+    </g>
+    <g font-family="Hanken Grotesk, sans-serif" font-size="13" font-weight="600">
+      <text x="76" y="5" fill="#78A9FF">Enterprise IT</text>
+      <text x="76" y="47" fill="#3FC1B0">Networking</text>
+      <text x="76" y="89" fill="#F2836B">Surveillance</text>
+      <text x="76" y="131" fill="#B192FF">Data centre and power</text>
+      <text x="76" y="173" fill="#9AD26E">Software and services</text>
+      <text x="1208" y="90" fill="#F5CF77" text-anchor="end" font-size="15">One account, one owner, one clock</text>
+    </g>
+  </svg>
+  <div class="bottom">
+    <div><span class="final">Finalist</span><b>Team ALL STARS</b>Saud Satopay, Harsh Mishra, Parva Panchal</div>
+    <div class="r">An account-intelligence engine for Creative Newtech<br>Working prototype on synthetic data</div>
+  </div>
+</section>
+
+<!-- 02 HOOK -->
+<section class="s hook">
+  <div class="veil" style="background:linear-gradient(0deg,rgba(12,31,43,.8) 0%,rgba(12,31,43,.35) 55%,rgba(12,31,43,.2) 100%)"></div><figure class="photo"><img src="assets/street.jpg" alt="Lamington Road, Mumbai"><figcaption class="credit">Lamington Road, Mumbai. Photo: Cory Doctorow, Wikimedia Commons, CC BY-SA 2.0</figcaption></figure>
+  <div class="z">
+    <h1 style="margin-top:0">CNL plans to more than double by FY29. <span class="b2">Its sales floor can't double with it.</span></h1>
+  </div>
+  <svg class="arc z" viewBox="0 0 200 120" aria-hidden="true"><path d="M8 108 C 70 104, 130 70, 186 16" fill="none" stroke="#E9B23F" stroke-width="2.5" stroke-dasharray="2 7" stroke-linecap="round"/><path d="M174 14 L188 14 L188 28" fill="none" stroke="#E9B23F" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  <div class="nums z">
+    <div class="n"><div class="v num">₹2,700<small>Cr</small></div><div class="l"><b>FY26 revenue</b>, up 52% in a year</div></div>
+    <div class="n g"><div class="v num">₹6,000<small>Cr</small></div><div class="l"><b>FY29 target</b>, about 30% a year</div></div>
+  </div>
+  <div class="ctx z"><span><b>5,000+</b>products, 26+ brands</span><span><b>10,000+</b>channel partners</span><span class="lb">Sourced: CNL FY26 results, Annual Report 2025-26, Q2 FY27 investor deck</span></div>
+  <div class="foot z"><span>Sangam, Team ALL STARS</span><span class="pn"></span></div>
+</section>
+
+<!-- 03 PROBLEM -->
+<section class="s light prob">
+  <h1 style="margin-top:0">One customer, four sales teams. <span class="b2">Nobody sees the twelve school labs.</span></h1>
+  <div class="board">
+    <div class="divs">
+      <div class="dv" style="border-left-color:var(--itd)"><span class="k">Enterprise IT sees</span><span class="n">240 laptops</span></div>
+      <div class="dv" style="border-left-color:var(--netd)"><span class="k">Networking sees</span><span class="n">Cabling, 12 sites</span></div>
+      <div class="dv" style="border-left-color:var(--surd)"><span class="k">Surveillance sees</span><span class="n none">nothing</span></div>
+      <div class="dv" style="border-left-color:var(--svcd)"><span class="k">Services sees</span><span class="n none">no AMC</span></div>
+    </div>
+    <svg class="ties" viewBox="0 0 240 330" aria-hidden="true"><g fill="none" stroke-width="2" stroke-linecap="round">
+      <path d="M0 30 C 120 30, 120 150, 240 150" stroke="#2F6FDB"/>
+      <path d="M0 106 C 120 106, 120 156, 240 156" stroke="#11907F"/>
+      <path d="M0 182 C 120 182, 120 162, 240 162" stroke="#D2533A" stroke-dasharray="3 6"/>
+      <path d="M0 258 C 120 258, 120 168, 240 168" stroke="#4C9A2C" stroke-dasharray="3 6"/></g></svg>
+    <div class="acct">
+      <div class="who"><b>Shree Infotech, Pune.</b> System integrator.</div>
+      <div class="what">They are fitting out twelve school computer labs.</div>
+      <div class="roles">
+        <span class="role"><i style="background:var(--itd)"></i>Interactive panels</span>
+        <span class="role"><i style="background:var(--itd)"></i>Laptops</span>
+        <span class="role"><i style="background:var(--netd)"></i>Wi-Fi</span>
+        <span class="role"><i style="background:var(--netd)"></i>Cabling</span>
+        <span class="role"><i style="background:var(--svcd)"></i>AMC</span>
+        <span class="role" style="opacity:.6"><i style="background:var(--surd)"></i>Cameras, optional</span>
+        <span class="role" style="opacity:.6"><i style="background:var(--svcd)"></i>Monitoring, optional</span>
+      </div>
+      <div class="own">CNL sold two of the five core pieces. Competitors will sell the rest.</div>
+      <span class="lb">Illustrative account, synthetic data</span>
+    </div>
+  </div>
+  <div class="causes">
+    <div><b>Split view</b>Each division sees only its own slice of the account.</div>
+    <div><b>No pattern engine</b>Nothing spots products that add up to a solution.</div>
+    <div><b>Flat headcount</b>The portfolio grows faster than the sales team can.</div>
+  </div>
+  <div class="foot"><span>Sangam, Team ALL STARS</span><span class="pn"></span></div>
+</section>
+
+<!-- 04 IDEA -->
+<section class="s idea">
+  <div class="tag">The idea</div>
+  <h1>Products are parts. <span class="b2">Solutions are recipes.</span></h1>
+  <svg class="ring" id="ring" viewBox="-120 0 600 420" aria-label="Smart lab recipe coverage"></svg>
+  <div class="side">
+    <p>A recipe lists the roles a solution needs. When an account already buys part of one from CNL, <b>SANGAM raises the missing roles as one solution, with one owner</b>, before a competitor fills them.</p>
+    <div class="gap"><div class="v num" data-v="heroValue">₹18.4L</div><div class="l"><b data-v="heroTitle">Smart lab gap, Shree Infotech</b><br>win probability <b data-v="heroP">0.62</b> <span class="lb sim" style="margin-left:6px">Simulated</span></div></div>
+    <div class="recipes" id="recipes"><span class="on">Smart lab</span><span>Surveillance site</span><span>Hybrid office</span><span>Server room</span><span>Retail store</span><span>Campus Wi-Fi</span></div>
+  </div>
+  <div class="foot"><span>Sangam, Team ALL STARS</span><span class="pn"></span></div>
+</section>
+
+<!-- 05 APPROACH -->
+<section class="s light appr">
+  <div class="tag">How SANGAM covers the five points of the brief</div>
+  <h1>Five steps, one loop. <span class="b2">From a signal in the data to closed revenue.</span></h1>
+  <svg class="flow" viewBox="0 0 1280 140" aria-hidden="true">
+    <g fill="none" stroke-linecap="round" stroke-width="2.4">
+      <path d="M40 22 C 140 22, 170 70, 240 70" stroke="#2F6FDB"/>
+      <path d="M40 46 C 140 46, 170 70, 240 70" stroke="#11907F"/>
+      <path d="M40 70 L 240 70" stroke="#D2533A"/>
+      <path d="M40 94 C 140 94, 170 70, 240 70" stroke="#7A55E0"/>
+      <path d="M40 118 C 140 118, 170 70, 240 70" stroke="#4C9A2C"/>
+      <path d="M240 70 L 1160 70" stroke="#C99012" stroke-width="6"/>
+      <path d="M1160 70 C 1222 70, 1222 128, 1160 128 L 530 128 C 492 128, 485 100, 485 92" stroke="#C99012" stroke-width="1.6" stroke-dasharray="3 6"/>
+    </g>
+    <g font-family="Hanken Grotesk, sans-serif" font-weight="700" font-size="17" text-anchor="middle">
+      <circle cx="260" cy="70" r="22" fill="#0C1F2B"/><text x="260" y="76" fill="#F5CF77">1</text>
+      <circle cx="485" cy="70" r="22" fill="#E9B23F"/><text x="485" y="76" fill="#1A1405">2</text>
+      <circle cx="710" cy="70" r="22" fill="#0C1F2B"/><text x="710" y="76" fill="#F5CF77">3</text>
+      <circle cx="935" cy="70" r="22" fill="#0C1F2B"/><text x="935" y="76" fill="#F5CF77">4</text>
+      <circle cx="1160" cy="70" r="22" fill="#0C1F2B"/><text x="1160" y="76" fill="#F5CF77">5</text>
+      <text x="822" y="122" font-size="12.5" font-weight="600" fill="#6F838B">won and lost reasons retrain the model every month</text>
+    </g>
+  </svg>
+  <div class="steps">
+    <div class="st" style="left:260px"><div class="bp">Brief point 1</div><h3>Unify</h3><p>One account per customer across every division.</p></div>
+    <div class="st" style="left:485px"><div class="bp">Brief point 2</div><h3>Detect</h3><p>Next product, missing solution roles, renewals.</p></div>
+    <div class="st" style="left:710px"><div class="bp">Brief point 3</div><h3>Route</h3><p>An owner and a clock. Overlaps merged.</p></div>
+    <div class="st" style="left:935px"><div class="bp">Brief point 4</div><h3>Work</h3><p>Inside the CRM and WhatsApp reps already use.</p></div>
+    <div class="st" style="left:1160px"><div class="bp">Brief point 5</div><h3>Prove</h3><p>Six-month pilot with a matched control.</p></div>
+  </div>
+  <div class="runs"><b>Runs on what CNL already has:</b><span class="c">Business Central ERP</span><span class="c">CRM</span><span class="c">GST e-invoices</span><span class="c">WhatsApp</span><span class="c">10,000+ partners</span></div>
+  <div class="foot"><span>Sangam, Team ALL STARS</span><span class="pn"></span></div>
+</section>
+
+<!-- 06 DATA -->
+<section class="s data">
+  <div class="tag">Brief point 1: model the data</div>
+  <h1>Five ledgers in. <span class="b2">One clean account out.</span></h1>
+  <svg class="unify" id="unify" viewBox="0 0 860 400" aria-label="Division records unified into accounts"></svg>
+  <div class="carry">
+    <h4>Every account carries</h4>
+    <div><b>Purchases</b><span>36 months, every division, keyed on GSTIN</span></div>
+    <div><b>Install base</b><span>what is in the field and when warranties end</span></div>
+    <div><b>Business signals</b><span>e-invoice growth, tenders won, new sites</span></div>
+    <div><b>Interactions</b><span>quotes, calls, tickets, Not-now reasons</span></div>
+  </div>
+  <div class="acc"><span class="lb sim">Simulated</span>&nbsp; Match quality scored against the generator's ground truth.</div>
+  <div class="foot"><span>Sangam, Team ALL STARS</span><span class="pn"></span></div>
+</section>
+
+<!-- 07 DETECT -->
+<section class="s light det">
+  <div class="tag">Brief point 2: detect the opportunity</div>
+  <h1>Three detectors, one ranked list. <span class="b2">Every score shows its reasons.</span></h1>
+  <div class="rows">
+    <div class="row"><span class="ic" style="background:var(--itd)">1</span><h3>Next product</h3><p>What will this account buy in the next 90 days?<small>Gradient-boosted trees on purchases, signals, install base</small></p></div>
+    <div class="row"><span class="ic" style="background:var(--golds)">2</span><h3>Solution gap</h3><p>Which recipe is half bought, and what is missing?<small>Recipes mined from CNL's invoices, approved by people</small></p></div>
+    <div class="row"><span class="ic" style="background:var(--svcd)">3</span><h3>Renewal and annuity</h3><p>What can become recurring revenue this quarter?<small>Warranty, AMC and licence clocks</small></p></div>
+  </div>
+  <div class="rank"><b>Rank = P(win) × margin × <i>fit</i></b><span>ten per rep per day,<br>highest expected value first</span></div>
+  <div class="why">
+    <div class="k">Why it ranks first on Priya's list today</div>
+    <div class="t" data-v="heroTitle2">Smart lab for Shree Infotech</div>
+    <div class="p"><span class="v num" data-v="heroPpct">62%</span><span>chance to win<br>in the next 90 days</span></div>
+    <div class="bars" id="whyBars"></div>
+    <div class="wif" id="wif"></div>
+    <span class="lb sim">Simulated: reasons from TreeSHAP on the prototype model</span>
+  </div>
+  <div class="foot"><span>Sangam, Team ALL STARS</span><span class="pn"></span></div>
+</section>
+
+<!-- 08 RECIPE MINER -->
+<section class="s rcp">
+  <div class="tag">Brief point 2: detect, and keep learning</div>
+  <h1>The recipe book writes itself. <span class="b2">Mined from invoices, approved by people.</span></h1>
+  <svg class="cst" id="cst" viewBox="-300 -215 600 430" aria-label="Products bought together in project-like purchases"></svg>
+  <div class="side">
+    <div class="big"><span class="v num" data-v="rFound">6</span><span class="of num">/<span data-v="rTotal">6</span></span></div>
+    <p>hidden solution recipes found in <b data-v="rLines">71,011</b> invoice lines, with no list to start from. Plus one new bundle for the Solutions team to judge. A new product line needs no new rules.</p>
+    <div class="bl" id="rList"></div>
+  </div>
+  <div class="note"><span class="lb sim">Simulated</span>Bursts of new categories bought within a few months, grown into bundles, and only then checked against the recipes hidden in the synthetic data.</div>
+  <div class="foot"><span>Sangam, Team ALL STARS</span><span class="pn"></span></div>
+</section>
+
+<!-- 09 ROUTE -->
+<section class="s route">
+  <div class="tag">Brief point 3: capture and route to action</div>
+  <h1>Every opportunity gets an owner. <span class="b2">Every owner gets a clock.</span></h1>
+  <svg class="life" viewBox="0 0 1280 220" aria-label="Opportunity lifecycle with escalation clock">
+    <g font-family="Hanken Grotesk, sans-serif">
+      <line x1="96" y1="60" x2="1184" y2="60" stroke="#24404F" stroke-width="3"/>
+      <line x1="96" y1="60" x2="742" y2="60" stroke="#E9B23F" stroke-width="3"/>
+      <g text-anchor="middle" font-size="19" font-weight="600" fill="#F2F4F0">
+        <circle cx="96" cy="60" r="11" fill="#E9B23F"/><text x="96" y="30">Signal</text>
+        <circle cx="314" cy="60" r="11" fill="#E9B23F"/><text x="314" y="30">Opportunity</text>
+        <circle cx="532" cy="60" r="11" fill="#E9B23F"/><text x="532" y="30">Assigned</text>
+        <circle cx="750" cy="60" r="11" fill="#0C1F2B" stroke="#E9B23F" stroke-width="3"/><text x="750" y="30">Accepted</text>
+        <circle cx="968" cy="60" r="11" fill="#0C1F2B" stroke="#4A6676" stroke-width="3"/><text x="968" y="30">Quoted</text>
+        <circle cx="1184" cy="60" r="11" fill="#0C1F2B" stroke="#4A6676" stroke-width="3"/><text x="1184" y="30">Won</text>
+      </g>
+      <g font-size="14" font-weight="500" fill="#B9C7CC" text-anchor="middle">
+        <text x="314" y="92">raised by the engine</text><text x="532" y="92">owner and co-owners</text><text x="1184" y="92">credit split recorded</text>
+      </g>
+      <path d="M532 112 L 532 150 L 1100 150" fill="none" stroke="#4A6676" stroke-width="1.5" stroke-dasharray="3 5"/>
+      <g font-size="15" font-weight="600">
+        <circle cx="680" cy="150" r="7" fill="#F5CF77"/><text x="680" y="182" text-anchor="middle" fill="#F2F4F0">48 hours</text><text x="680" y="202" text-anchor="middle" fill="#B9C7CC" font-weight="500" font-size="13.5">reminder to owner</text>
+        <circle cx="880" cy="150" r="7" fill="#F0A15A"/><text x="880" y="182" text-anchor="middle" fill="#F2F4F0">5 days</text><text x="880" y="202" text-anchor="middle" fill="#B9C7CC" font-weight="500" font-size="13.5">goes to the sales head</text>
+        <circle cx="1080" cy="150" r="7" fill="#EF5B4F"/><text x="1080" y="182" text-anchor="middle" fill="#F2F4F0">10 days</text><text x="1080" y="202" text-anchor="middle" fill="#B9C7CC" font-weight="500" font-size="13.5">reassigned</text>
+        <text x="548" y="140" fill="#7E949D" font-size="13" font-weight="600">if nobody acts</text>
+      </g>
+    </g>
+  </svg>
+  <div class="rules">
+    <div><b>Overlaps merge</b><p>Same account, same recipe, within 90 days: one opportunity, co-owners, a 60/40 credit split.</p></div>
+    <div><b>Partners come first</b><p>If a partner serves the account, the opportunity goes through the partner. CNL never sells around them.</p></div>
+    <div><b>Nothing dies quietly</b><p>Not now needs a reason. Reasons and outcomes retrain the model every month.</p></div>
+  </div>
+  <div class="foot"><span>Sangam, Team ALL STARS</span><span class="pn"></span></div>
+</section>
+
+<!-- 09 REP SCREEN -->
+<section class="s scr">
+  <div class="copy">
+    <div class="tag">Brief point 4: working prototype</div>
+    <h1>9 a.m. Priya's day, <span class="b2">ranked and explained.</span></h1>
+    <div class="beats">
+      <div class="beat"><span class="n">1</span><div><b>A signal lands</b><p>A tender for twelve school labs.</p></div></div>
+      <div class="beat"><span class="n">2</span><div><b>It ranks first, with reasons</b><p>The recipe, the missing roles, a draft bill of materials.</p></div></div>
+      <div class="beat"><span class="n">3</span><div><b>One tap starts the clock</b><p>Accept, quote, or Not now with a reason.</p></div></div>
+    </div>
+  </div>
+  <div class="browser"><div class="bar"><i></i><i></i><i></i><span>sangam.cnl / my day</span></div><img src="assets/shot-rep.png" alt="SANGAM salesperson screen"></div>
+  <div class="live"><b>Live demo.</b> Runs offline on the laptop. Try it: sangam-prototype-omega.vercel.app. Synthetic data.</div>
+  <div class="foot"><span>Sangam, Team ALL STARS</span><span class="pn"></span></div>
+</section>
+
+<!-- 10 HEAD SCREEN -->
+<section class="s scr">
+  <div class="copy">
+    <div class="tag">Brief point 4: working prototype</div>
+    <h1>One screen for the sales head. <span class="b2">No new hires to run it.</span></h1>
+    <div class="beats">
+      <div class="beat"><span class="n">1</span><div><b>Every clock in one place</b><p>Overdue opportunities rise to the top.</p></div></div>
+      <div class="beat"><span class="n">2</span><div><b>Overlaps already merged</b><p>Divisions share one opportunity, not three.</p></div></div>
+      <div class="beat"><span class="n">3</span><div><b>Capacity is a setting</b><p>Ten a day per rep. More accounts, same team.</p></div></div>
+    </div>
+  </div>
+  <div class="browser"><div class="bar"><i></i><i></i><i></i><span>sangam.cnl / region west</span></div><img src="assets/shot-head.png" alt="SANGAM sales head screen"></div>
+  <div class="live"><b>Same data, same engine.</b> Fits the CRM and Business Central CNL already runs.</div>
+  <div class="foot"><span>Sangam, Team ALL STARS</span><span class="pn"></span></div>
+</section>
+
+<!-- 11 PROOF -->
+<section class="s proof">
+  <div class="tag">Brief point 2: how we measure accuracy</div>
+  <h1>Measured before it's trusted. <span class="b2">Against the rules of thumb sales uses today.</span></h1>
+  <div class="chart" id="pchart">
+    <div class="k">Precision of each rep's top-10 list: share that turned into a purchase within 90 days</div>
+  </div>
+  <div class="lift"><div class="v num" data-v="lift">2.4×</div><p>more of each rep's top ten turns into a purchase than <b>the best rule of thumb</b>, on months the model never saw.</p></div>
+  <div class="more" id="pmore"></div>
+  <div class="note"><span class="lb sim">Simulated</span>36 months of synthetic data. Trained on months 1 to 24, tuned on 25 to 30, tested on 31 to 36. The real number comes from a four-week backtest on CNL's own data.</div>
+  <div class="foot"><span>Sangam, Team ALL STARS</span><span class="pn"></span></div>
+</section>
+
+<!-- 13 SCALE -->
+<section class="s light scl">
+  <div class="tag">Scalability, measured</div>
+  <h1>It grows with accounts, <span class="b2">not with people.</span></h1>
+  <svg class="sch" id="sch" viewBox="0 0 660 400" aria-label="Run time against number of accounts"></svg>
+  <div class="side">
+    <div class="big"><span class="v num" data-v="sBig">40k</span></div>
+    <p class="l" id="sLine">accounts scored and routed overnight on one desktop.</p>
+    <div class="rows">
+      <div><b>Same 40 reps at every size</b><p>Each still gets a top ten a day. More accounts, no new hires.</p></div>
+      <div><b>Then CNL's partners</b><p>A paid partner edition: each partner sees gaps in its own customers only. Recipes are shared; customers never are.</p></div>
+    </div>
+  </div>
+  <div class="note"><span class="lb sim">Measured</span><span id="sNote">Synthetic worlds from 2,000 to 40,000 accounts, timed end to end on one desktop.</span></div>
+  <div class="foot"><span>Sangam, Team ALL STARS</span><span class="pn"></span></div>
+</section>
+
+<!-- 12 PILOT -->
+<section class="s light pilot">
+  <div class="tag">Brief point 5: prove it works</div>
+  <h1>Six months. 300 accounts against 300. <span class="b2">The stop rule is written before we start.</span></h1>
+  <div class="groups">
+    <div class="grp"><svg id="dotsA" width="236" height="176"></svg><div class="k">300 with SANGAM<span>two regions, two divisions</span></div></div>
+    <div class="grp"><svg id="dotsB" width="236" height="176"></svg><div class="k">300 matched, without<span>business as usual</span></div></div>
+  </div>
+  <div class="tl">
+    <div class="r"><div style="background:#D9DED8;color:var(--sink)">Unify</div><div style="background:#C9D1CB;color:var(--sink)">Shadow</div><div style="background:var(--sink);color:var(--gold2)">Live: reps work the list, we measure</div></div>
+    <div class="m"><span>M1</span><span>M2</span><span>M3</span><span>M4</span><span>M5</span><span>M6</span></div>
+  </div>
+  <div class="kpis">
+    <div class="kpi"><div class="v num">+15%</div><p>more accounts buying a new category: the go or stop metric</p></div>
+    <div class="kpi"><div class="v num">2×</div><p>solution deals, three or more divisions</p></div>
+    <div class="kpi"><div class="v num">30%</div><p>of hardware deals carry AMC or SaaS</p></div>
+    <div class="kpi"><div class="v num">₹</div><p>rupees attributed through a holdout of raised opportunities</p></div>
+    <div class="pw"><span class="lb tgt">Targets</span>&nbsp; Sized by 2,000 simulated pilots: +15% is caught 4 times in 5. Rupees per account would catch a real +20% only <b data-v="rev20">1 time in 5</b>, so rupees are not the stop rule.</div>
+  </div>
+  <div class="gates">
+    <div class="gate" style="border-color:#4C9A2C"><b style="color:#3C7E22">Scale</b><p>New-category lift proven at month 6 and reps work the list: every region.</p></div>
+    <div class="gate" style="border-color:#C99012"><b style="color:var(--golds)">Iterate</b><p>Lift is positive but not yet proven: fix data or recipes, three more months.</p></div>
+    <div class="gate" style="border-color:#D2533A"><b style="color:#B5422C">Stop</b><p>No lift by month 4, when a real +20% would show, or reps ignore the list.</p></div>
+  </div>
+  <div class="foot"><span>Sangam, Team ALL STARS</span><span class="pn"></span></div>
+</section>
+
+<!-- 13 TRUST -->
+<section class="s trust">
+  <div class="tag">Regulatory fit and explainability</div>
+  <h1>Built inside the rules. <span class="b2">Every suggestion explains itself.</span></h1>
+  <div class="tiles">
+    <div class="tile"><div class="k">DPDP Act 2023</div><b>Contacts are personal data</b><p>Purpose-limited, minimised, stored in India, deletable.</p></div>
+    <div class="tile"><div class="k">Competition Act 2002</div><b>Prices never cross partners</b><p>One partner's prices and margins are never shown to another.</p></div>
+    <div class="tile"><div class="k">OEM programmes</div><b>Deal registration respected</b><p>Routing checks registered deals before it assigns anyone.</p></div>
+    <div class="tile"><div class="k">Data source</div><b>CNL's own records only</b><p>Its invoices, CRM and public signals. No bought data.</p></div>
+    <div class="tile"><div class="k">Human in the loop</div><b>The model suggests, people decide</b><p>Nothing goes out without a person. Switch off any reason and see what it was worth.</p></div>
+    <div class="tile"><div class="k">Fairness</div><b>Same rules for every partner</b><p>Routing rules are written down and auditable.</p></div>
+  </div>
+  <div class="rcpt"><span class="k">Every action leaves a receipt</span><div class="chips" id="rcpt"><span>OPP-2026-0412</span><span>model v1.0</span><span>3 reasons</span><span>owner Priya R.</span><span>accepted 09:14</span><span>quoted day 2</span></div></div>
+  <div class="foot"><span>Sangam, Team ALL STARS</span><span class="pn"></span></div>
+</section>
+
+<!-- 14 IMPACT -->
+<section class="s impact">
+  <div class="veil" style="background:linear-gradient(90deg,rgba(12,31,43,.55) 0%,rgba(12,31,43,.35) 45%,rgba(12,31,43,.82) 62%,rgba(12,31,43,.9) 100%),linear-gradient(0deg,rgba(12,31,43,.85) 0%,rgba(12,31,43,0) 35%)"></div><figure class="photo"><img src="assets/rack.jpg" alt="Server racks"><figcaption class="credit">Servers. Photo: Helpameout, Wikimedia Commons, CC BY-SA 3.0</figcaption></figure>
+  <div class="z">
+    <div class="tag">The impact</div>
+    <h1>The next phase of growth is already <span class="b2">inside CNL's customer base.</span></h1>
+  </div>
+  <div class="big z"><div class="v num">₹27<small>Cr</small></div><p><b>a year for every 1% more revenue from customers CNL already serves.</b> No new customers, no new reps.</p><p style="margin-top:12px"><span class="lb">Arithmetic: 1% of FY26 revenue of ₹2,700 Cr</span></p></div>
+  <div class="levers z">
+    <div class="lv"><b>More categories per account</b><p>Cross-sell what each division already stocks.</p></div>
+    <div class="lv"><b>Solutions, not boxes</b><p>Services and software carry several times hardware margin.</p></div>
+    <div class="lv"><b>Revenue that renews</b><p>AMC, monitoring SaaS and licences, every year.</p></div>
+  </div>
+  <div class="ladder z">
+    <div class="rung on"><div class="w">Months 0 to 6</div><b>Pilot in two regions</b><p>Read-only data, 600 accounts</p></div>
+    <div class="rung"><div class="w">Months 6 to 18</div><b>Every division, every region</b><p>Plus Zicom SaaS as a recurring recipe</p></div>
+    <div class="rung"><div class="w">Months 18 to 36</div><b>SANGAM for 10,000 partners</b><p>Resellers get the engine as a paid tool</p></div>
+  </div>
+  <div class="foot z"><span>Sangam, Team ALL STARS</span><span class="pn"></span></div>
+</section>
+
+<!-- 15 CLOSE -->
+<section class="s close">
+  <div class="tag">Our ask</div>
+  <h1>Give us six months, two regions and read-only data.</h1>
+  <svg class="streams" viewBox="0 0 420 200" aria-hidden="true"><g fill="none" stroke-linecap="round" stroke-width="2.4">
+    <path d="M0 20 C 120 20, 160 100, 260 100" stroke="#78A9FF"/><path d="M0 60 C 120 60, 160 100, 260 100" stroke="#3FC1B0"/><path d="M0 100 L 260 100" stroke="#F2836B"/><path d="M0 140 C 120 140, 160 100, 260 100" stroke="#B192FF"/><path d="M0 180 C 120 180, 160 100, 260 100" stroke="#9AD26E"/><path d="M256 100 L 430 100" stroke="#F5CF77" stroke-width="6"/></g></svg>
+  <div class="plan">
+    <div><div class="w">Week 4</div><b>Backtest on CNL's own data</b></div>
+    <div><div class="w">Month 2</div><b>Shadow mode beside the reps</b></div>
+    <div><div class="w">Month 6</div><b>Scale or stop, by the written rule</b></div>
+  </div>
+  <div class="team">
+    <div>Saud Satopay<small>Team lead, AI and product</small></div>
+    <div>Harsh Mishra<small>Engineer, data</small></div>
+    <div>Parva Panchal<small>Engineer, product</small></div>
+    <div class="tl">Sell the solution, not the SKU.</div>
+  </div>
+  <div class="src">
+    <b>Sources.</b> 1. CNL board meeting outcome, 14 May 2026: FY26 consolidated revenue from operations ₹2,69,977.25 lakh, FY25 ₹1,77,447.71 lakh (NSE). 2. CNL Annual Report 2025-26: 26+ brands, 5,000+ products, 10,000+ channel partners (BSE). 3. CNL Annual Report 2024-25: ERP moved to Microsoft Business Central (NSE). 4. CNL Q2 FY27 investor presentation, 28 Oct 2026: about ₹6,000 Cr revenue target by FY29 (BSE). 5. CNL disclosures: Zicom SaaS acquisition, 4 Nov 2026 (BSE). 6. Digital Personal Data Protection Act 2023; Competition Act 2002.<br>
+    <b>Labels.</b> Sourced: from the cited source. Target: what the pilot must show. Simulated: measured by our prototype on synthetic data. Illustrative: an example account. <b>Photos.</b> Nehru Place: Saikatghosh1998, CC BY-SA 4.0. Lamington Road: Cory Doctorow, CC BY-SA 2.0. Servers: Helpameout, CC BY-SA 3.0. All via Wikimedia Commons, colour-graded.
+  </div>
+</section>
+
+<script src="../app/data/sangam-data.js"></script>
+<script>
+(function(){
+const S = window.SANGAM || {};
+const pages = document.querySelectorAll(".s");
+document.documentElement.style.setProperty("--total", `"${String(pages.length).padStart(2,"0")}"`);
+const inr = (x, d=0) => Number(x).toLocaleString("en-IN", {maximumFractionDigits:d, minimumFractionDigits:d});
+const lakh = v => v >= 100 ? `₹${inr(v/100, 2)} Cr` : `₹${inr(v, 1)} lakh`;
+const DIV = {"Enterprise IT":"#78A9FF","Networking":"#3FC1B0","Surveillance":"#F2836B","Data Centre & Power":"#B192FF","Software & Services":"#9AD26E"};
+const divOf = {};
+(S.meta?.categories || []).forEach(c => divOf[c.id] = c.division, divOf);
+(S.meta?.categories || []).forEach(c => divOf[c.name] = c.division);
+const catName = id => (S.meta?.categories || []).find(c => c.id === id)?.name || id;
+const DIVID = {eit:"#78A9FF", net:"#3FC1B0", sur:"#F2836B", dcp:"#B192FF", sws:"#9AD26E"};
+const divColor = d => {
+  if (!d) return "#7E949D";
+  if (DIVID[d]) return DIVID[d];
+  const k = Object.keys(DIV).find(k => d.toLowerCase().startsWith(k.toLowerCase().slice(0, 6)));
+  return k ? DIV[k] : "#7E949D";
+};
+const hero = S.demo?.hero_opportunity;
+const V = {};
+if (hero) {
+  V.heroTitle = `${(S.meta?.recipes || []).find(r => r.id === hero.recipe)?.name || "Smart lab"} gap, ${(S.accounts || []).find(a => a.id === hero.account_id)?.name.replace(/ Pvt Ltd$/, "") || ""}`;
+  V.heroTitle2 = `Smart lab, ${(S.accounts || []).find(a => a.id === hero.account_id)?.name.replace(/ Pvt Ltd$/, "") || ""}`;
+  V.heroP = Number(hero.p_win).toFixed(2);
+  V.heroPpct = `${Math.round(hero.p_win * 100)}%`;
+}
+const bt = S.backtest;
+if (bt) {
+  const m = bt.metrics;
+  const best = Math.max(m.popularity.precision_at_10, m.co_purchase.precision_at_10);
+  V.lift = `${(m.model.precision_at_10 / best).toFixed(1)}×`;
+}
+document.querySelectorAll("[data-v]").forEach(el => { const v = V[el.dataset.v]; if (v != null) el.textContent = v; });
+if (hero) { const hv = document.querySelector('[data-v="heroValue"]'); if (hv) hv.innerHTML = `₹${inr(hero.value_lakh, 1)}<small> lakh</small>`; }
+
+// 04 recipe ring
+(function ring(){
+  const svg = document.getElementById("ring"); if (!svg) return;
+  const acct = (S.accounts || []).find(a => a.id === (hero?.account_id || "A-0001"));
+  const recipeId = hero?.recipe;
+  const recipe = (S.meta?.recipes || []).find(r => r.id === recipeId || r.name === recipeId);
+  const cov = acct?.recipes?.find(r => r.recipe === recipeId || r.recipe === recipe?.name);
+  const owned = new Set((cov?.owned || []).map(String));
+  let roles = recipe ? recipe.roles.filter(r => r.core !== false).map(r => { const alt = (r.alt || []).find(x => owned.has(x)); return {cat: alt || r.category, core: true}; }) : [];
+  if (!roles.length) roles = ["Interactive displays","Laptops","Wi-Fi access points","Structured cabling","IP cameras","Monitoring SaaS","AMC"].map((c,i) => ({cat:c, core:i<4||i==6}));
+  const n = roles.length, cx = 210, cy = 206, R = 150, r = 104, gap = 0.035;
+  const pt = (a, rad) => [cx + rad * Math.sin(a), cy - rad * Math.cos(a)];
+  let html = "";
+  roles.forEach((ro, i) => {
+    const a0 = i / n * 2 * Math.PI + gap, a1 = (i + 1) / n * 2 * Math.PI - gap;
+    const [x0,y0] = pt(a0,R), [x1,y1] = pt(a1,R), [x2,y2] = pt(a1,r), [x3,y3] = pt(a0,r);
+    const large = (a1 - a0) > Math.PI ? 1 : 0;
+    const col = divColor(divOf[ro.cat]);
+    const has = owned.has(String(ro.cat)) || owned.has(catName(ro.cat));
+    const d = `M${x0},${y0} A${R},${R} 0 ${large} 1 ${x1},${y1} L${x2},${y2} A${r},${r} 0 ${large} 0 ${x3},${y3} Z`;
+    html += has ? `<path d="${d}" fill="${col}"/>` : `<path d="${d}" fill="${col}" fill-opacity=".10" stroke="${col}" stroke-width="2" stroke-dasharray="4 5"/>`;
+    const am = (a0 + a1) / 2, [lx, ly] = pt(am, R + 26);
+    const anchor = Math.sin(am) > 0.2 ? "start" : Math.sin(am) < -0.2 ? "end" : "middle";
+    html += `<text x="${lx}" y="${ly + 5}" text-anchor="${anchor}" font-family="Hanken Grotesk" font-size="13.5" font-weight="600" fill="${has ? "#F2F4F0" : "#B9C7CC"}">${catName(ro.cat)}</text>`;
+  });
+  const k = roles.filter(ro => owned.has(String(ro.cat)) || owned.has(catName(ro.cat))).length;
+  html += `<text x="${cx}" y="${cy - 6}" text-anchor="middle" font-family="Fraunces" font-size="64" font-weight="500" fill="#F2F4F0">${k} of ${n}</text>`;
+  html += `<text x="${cx}" y="${cy + 26}" text-anchor="middle" font-family="Hanken Grotesk" font-size="14" font-weight="600" fill="#B9C7CC">core pieces bought from CNL</text>`;
+  html += `<text x="${cx}" y="${cy + 46}" text-anchor="middle" font-family="Hanken Grotesk" font-size="14" font-weight="600" fill="#B9C7CC">${recipe?.name || "Smart lab"} recipe</text>`;
+  svg.innerHTML = html;
+})();
+
+// 06 unify confluence
+(function unify(){
+  const svg = document.getElementById("unify"); if (!svg) return;
+  const u = S.unify || {};
+  const divs = ["Enterprise IT","Networking","Surveillance","Data Centre & Power","Software & Services"];
+  const perDiv = u.records_by_division || {};
+  const ys = [36, 106, 176, 246, 316], mx = 400, my = 176;
+  let h = '<g fill="none" stroke-linecap="round">';
+  divs.forEach((d, i) => { h += `<path d="M72 ${ys[i]} C 260 ${ys[i]}, 290 ${my}, ${mx} ${my}" stroke="${DIV[d]}" stroke-width="2.6"/>`; });
+  h += `<path d="M${mx} ${my} L 850 ${my}" stroke="#F5CF77" stroke-width="7"/></g>`;
+  h += '<g font-family="Hanken Grotesk" font-weight="600">';
+  divs.forEach((d, i) => {
+    const n = perDiv[d];
+    h += `<text x="72" y="${ys[i] - 11}" font-size="14" fill="${DIV[d]}">${d.replace("&","and")}${n ? `<tspan fill="#B9C7CC" font-weight="500">  ${inr(n)}</tspan>` : ""}</text>`;
+  });
+  h += `<text x="430" y="${my - 30}" font-family="Fraunces" font-size="66" font-weight="500" fill="#E9B23F">${u.unified_accounts ? inr(u.unified_accounts) : "2,000"}</text>`;
+  h += `<text x="${u.unified_accounts ? 632 : 632}" y="${my - 34}" font-size="16" fill="#F2F4F0">accounts</text>`;
+  h += `<text x="${632}" y="${my - 14}" font-size="14" fill="#B9C7CC" font-weight="500">from ${u.raw_records ? inr(u.raw_records) : "-"} division records</text>`;
+  const steps = [["GSTIN exact", u.by_gstin], ["Same PAN, other state", u.by_pan], ["Name and city", u.by_name], ["Sent to a person", u.review_queue]];
+  steps.forEach((st, i) => {
+    const x = 430 + (i % 2) * 210, y = my + 46 + Math.floor(i / 2) * 56;
+    h += `<text x="${x}" y="${y}" font-family="Fraunces" font-size="26" font-weight="500" fill="#F2F4F0">${st[1] != null ? inr(st[1]) : "-"}</text>`;
+    h += `<text x="${x}" y="${y + 20}" font-size="13.5" fill="#B9C7CC" font-weight="500">${st[0]}</text>`;
+  });
+  if (u.precision != null) h += `<text x="430" y="${my + 178}" font-size="15" fill="#F2F4F0">Match precision ${u.precision}%, recall ${u.recall}%</text><text x="430" y="${my + 200}" font-size="13.5" font-weight="500" fill="#B9C7CC">${inr(u.missing_gstin_records || 0)} records had no GSTIN. True count: ${inr(u.true_accounts || 2000)} accounts.</text>`;
+  h += '</g>';
+  svg.innerHTML = h;
+})();
+
+// 07 reasons
+(function why(){
+  const box = document.getElementById("whyBars"); if (!box || !hero) return;
+  const rs = (hero.reasons || []).slice(0, 4);
+  const mx = Math.max(...rs.map(r => Math.abs(r.contribution || 0)), 1e-6);
+  box.innerHTML = rs.slice(0, 3).map(r => `<div class="bar"><span>${r.text}</span><i style="width:${Math.max(10, Math.abs(r.contribution) / mx * 100)}px"></i></div>`).join("");
+})();
+
+// 11 proof chart
+(function proof(){
+  const box = document.getElementById("pchart"); if (!box || !bt) return;
+  const m = bt.metrics;
+  const rows = [["SANGAM", "three detectors, ranked", m.model, true], ["Co-purchase rules", "bought together before", m.co_purchase], ["Popularity", "best sellers they lack", m.popularity]].sort((a, b) => b[2].precision_at_10 - a[2].precision_at_10);
+  const mx = Math.max(...rows.map(r => r[2].precision_at_10));
+  box.innerHTML += rows.map(r => `<div class="hb${r[3] ? " me" : ""}"><div class="n">${r[0]}<small>${r[1]}</small></div><div class="t"><i style="width:${r[2].precision_at_10 / mx * 330}px"></i><span>${Math.round(r[2].precision_at_10 * 100)}%</span></div></div>`).join("");
+  const more = document.getElementById("pmore");
+  const mm = m.model;
+  more.innerHTML = [
+    [`${Math.round(mm.recall_at_20 * 100)}% <small>vs ${Math.round(m.popularity.recall_at_20 * 100)}%</small>`, "of later purchases caught in the top 20, against popularity"],
+    [`${Math.round(mm.solution_hit * 100)}% <small>vs ${Math.round(m.popularity.solution_hit * 100)}%</small>`, "of flagged solution gaps bought a missing role within 90 days"],
+    [`±${Number(mm.calibration_error_pts).toFixed(1)} pts`, "gap between predicted and observed purchase rates"],
+    [`${lakh(mm.captured_value_lakh)} <small>vs ${lakh(m.co_purchase.captured_value_lakh)}</small>`, "of test-window purchases on the lists per monthly run, against co-purchase"]
+  ].map(x => `<div><b>${x[0]}</b>${x[1]}</div>`).join("");
+  box.querySelectorAll("small");
+})();
+
+// 12 dots
+function dots(id, filled){
+  const svg = document.getElementById(id); if (!svg) return;
+  let h = ""; for (let i = 0; i < 300; i++) { const c = i % 20, r = Math.floor(i / 20); const x = 6 + c * 11.5, y = 6 + r * 11.5;
+    h += filled ? `<circle cx="${x}" cy="${y}" r="4.2" fill="#C99012"/>` : `<circle cx="${x}" cy="${y}" r="3.6" fill="none" stroke="#6F838B" stroke-width="1.2"/>`; }
+  svg.innerHTML = h;
+}
+dots("dotsA", true); dots("dotsB", false);
+
+// what-if on 07
+(function wif(){
+  const box = document.getElementById("wif"); if (!box || !hero?.whatif) return;
+  const d = hero.whatif.drivers, p = hero.whatif.p, j = d.indexOf("tender");
+  if (j < 0) { box.remove(); return; }
+  box.innerHTML = `<b>What-if:</b> switch the tender off and the model rescores to <b>${Math.round(p[1 << j] * 100)}%</b>. Every reason can be tested this way, live.`;
+})();
+
+// 08 recipe constellation
+(function recipes(){
+  const R = S.recipes_mined, svg = document.getElementById("cst"); if (!R || !svg) return;
+  const set = (k, v) => document.querySelectorAll(`[data-v="${k}"]`).forEach(el => el.textContent = v);
+  set("rFound", R.found); set("rTotal", R.planted_total); set("rLines", inr(R.n_lines));
+  const cats = (S.meta?.categories || []).map(c => c.id), n = cats.length, RR = 168;
+  const P = (r, a) => [r * Math.sin(a * Math.PI / 180), -r * Math.cos(a * Math.PI / 180)];
+  const pos = {}; cats.forEach((c, i) => { const a = (i + .5) / n * 360; pos[c] = {p: P(RR, a), l: P(RR + 16, a)}; });
+  const focus = (R.bundles || []).find(b => b.match?.recipe === hero?.recipe) || R.bundles[0];
+  const fs = new Set(focus.categories.map(c => c.category));
+  const curve = (a, b) => { const A = pos[a].p, B = pos[b].p; return `M${A[0].toFixed(1)} ${A[1].toFixed(1)}Q${((A[0] + B[0]) * .2).toFixed(1)} ${((A[1] + B[1]) * .2).toFixed(1)} ${B[0].toFixed(1)} ${B[1].toFixed(1)}`; };
+  let h = "";
+  const pairs = new Set();
+  R.edges.forEach(e => { if (!pos[e.a] || !pos[e.b]) return; pairs.add([e.a, e.b].sort().join("|")); h += `<path class="ed" d="${curve(e.a, e.b)}" stroke-width="${(1 + Math.min(1, Math.log(e.lift) / Math.log(3)) * 2.2).toFixed(1)}"/>`; });
+  const fc = [...fs]; for (let i = 0; i < fc.length; i++) for (let k = i + 1; k < fc.length; k++) if (pos[fc[i]] && pos[fc[k]]) h += `<path class="ed on" d="${curve(fc[i], fc[k])}"/>`;
+  cats.forEach(c => { const {p, l} = pos[c]; const on = fs.has(c); const anc = l[0] >= 0 ? "start" : "end";
+    h += `<g class="${on ? "on" : ""}"><circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="${on ? 9 : 6}" fill="${divColor(divOf[c])}" stroke="#0C1F2B" stroke-width="2.5"/><text x="${l[0].toFixed(1)}" y="${(l[1] + (l[1] > 20 ? 11 : l[1] < -20 ? -2 : 4)).toFixed(1)}" text-anchor="${anc}">${catName(c).replace(/ \(.*\)/, "").replace("&", "and")}</text></g>`; });
+  svg.innerHTML = h;
+  const list = document.getElementById("rList");
+  if (list) list.innerHTML = R.bundles.map(b => b.match?.rediscovered ? `<div class="${b === focus ? "on" : ""}">${b.match.name}<small>${b.match.core_found} of ${b.match.core_total}</small></div>` : `<div class="nw">New candidate<small>${b.categories.length} products</small></div>`).join("");
+})();
+
+// 13 scale chart (measured)
+(function scale(){
+  const svg = document.getElementById("sch"); const runs = (S.scale?.runs || []).slice().sort((a, b) => a.accounts - b.accounts);
+  if (!svg) return;
+  if (runs.length < 2) { svg.innerHTML = `<text x="330" y="200" text-anchor="middle" class="ax">Run python engine/bench.py to measure</text>`; return; }
+  const big = runs[runs.length - 1];
+  const secs = s => s >= 90 ? `${(s / 60).toFixed(1)} min` : s >= 10 ? `${Math.round(s)} s` : `${s.toFixed(1)} s`;
+  const kA = a => a >= 1000 ? `${inr(a / 1000)}k` : inr(a);
+  const W = 660, H = 320, x0 = 70, y0 = 14, lx = Math.log(runs[0].accounts), hx = Math.log(big.accounts);
+  const key = r => r.seconds.nightly_score_route;
+  const mx = Math.max(...runs.map(key)), raw = mx / 5, mag = Math.pow(10, Math.floor(Math.log10(raw))), step = [1, 2, 2.5, 5, 10].map(m => m * mag).find(v => v >= raw), ymax = Math.ceil(mx * 1.08 / step) * step;
+  const X = a => x0 + a / big.accounts * (W - x0 - 30), Y = v => y0 + H - v / ymax * H;
+  let h = "";
+  for (let v = 0; v <= ymax + 1e-9; v += step) { h += `<line class="gl" x1="${x0}" x2="${W - 10}" y1="${Y(v).toFixed(1)}" y2="${Y(v).toFixed(1)}"/><text class="ax" x="${x0 - 10}" y="${(Y(v) + 4).toFixed(1)}" text-anchor="end">${v ? +v.toFixed(4) + " s" : "0"}</text>`; }
+  [0, .25, .5, .75, 1].forEach(f => { h += `<text class="ax" x="${X(f * big.accounts).toFixed(1)}" y="${H + y0 + 24}" text-anchor="middle">${kA(f * big.accounts)}</text>`; });
+  h += `<text class="ax" x="${W - 10}" y="${H + y0 + 48}" text-anchor="end">accounts</text>`;
+  h += `<path class="ln" stroke="#11907F" d="M${runs.map(r => `${X(r.accounts).toFixed(1)} ${Y(key(r)).toFixed(1)}`).join("L")}"/>`;
+  runs.forEach(r => { h += `<circle cx="${X(r.accounts).toFixed(1)}" cy="${Y(key(r)).toFixed(1)}" r="6.5" fill="#11907F" stroke="#ECEEE8" stroke-width="2.5"/><text class="lab" x="${X(r.accounts).toFixed(1)}" y="${(Y(key(r)) - 14).toFixed(1)}" text-anchor="middle" fill="#0C1F2B">${secs(key(r))}</text>`; });
+  svg.innerHTML = h;
+  document.querySelectorAll('[data-v="sBig"]').forEach(el => el.textContent = kA(big.accounts));
+  const line = document.getElementById("sLine");
+  if (line) line.innerHTML = `accounts scored and routed in <b>${secs(key(big))}</b> on one desktop, ${big.reps} reps' lists rebuilt every night. Monthly retrain: <b>${secs(big.seconds.features + big.seconds.train_validate + key(big))}</b>. Matching every record from scratch, once: <b>${secs(big.seconds.unify)}</b>.`;
+  const note = document.getElementById("sNote");
+  if (note) note.textContent = `Synthetic worlds from ${inr(runs[0].accounts)} to ${inr(big.accounts)} accounts, timed end to end. ${S.scale.machine?.cpu || "One desktop"}, ${Math.round(S.scale.machine?.ram_gb || 0)} GB.`;
+})();
+
+// 14 pilot: revenue power from the simulation
+(function pw(){
+  const P = S.pilot; const el = document.querySelector('[data-v="rev20"]'); if (!P || !el) return;
+  const r = P.m6.rows.find(x => Math.abs(x.lift - .2) < 1e-6); if (!r) return;
+  el.textContent = `${Math.round(r.power_ancova * 100)}% of the time`;
+})();
+
+// 13 receipt from the hero opportunity history
+(function rc(){
+  const box = document.getElementById("rcpt"); if (!box || !hero) return;
+  const cs = hero.credit_split && typeof hero.credit_split === "object" ? Object.values(hero.credit_split).join("/") : "60/40";
+  const items = [hero.id, `owner ${hero.owner}`, `credit ${cs}`, "data: tender notice, CNL invoices", "rule: chance ≥ 5%, margin ≥ ₹2,000", "sent outside CNL: nothing", "sealed to the previous receipt"];
+  box.innerHTML = items.map(x => `<span>${x}</span>`).join("");
+})();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,126 @@
+/* SANGAM explainer documents. Same world as the deck: five division streams, one gold account.
+   Colour carries meaning: gold = Sangam and its output; one hue per CNL division; grey = baselines and context. */
+@font-face{font-family:"Fraunces";font-style:normal;font-weight:400 700;src:url(../../app/fonts/Fraunces-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215}
+@font-face{font-family:"Fraunces";font-style:normal;font-weight:400 700;src:url(../../app/fonts/Fraunces-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1E9F,U+20A0-20AB,U+20AD-20C4}
+@font-face{font-family:"FrauncesX";font-style:italic;font-weight:100 900;src:url(../../app/fonts/FrauncesX-italic-latin.woff2) format("woff2")}
+@font-face{font-family:"Hanken Grotesk";font-style:normal;font-weight:400 800;src:url(../../app/fonts/HankenGrotesk-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215}
+@font-face{font-family:"Hanken Grotesk";font-style:normal;font-weight:400 800;src:url(../../app/fonts/HankenGrotesk-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1E9F,U+20A0-20AB,U+20AD-20C4}
+@font-face{font-family:"Tiro Sangam";src:url(../../app/fonts/Tiro-sangam.woff2) format("woff2")}
+
+:root{
+  --ink:#0C1F2B; --soft:#3F5560; --mute:#6F838B; --line:#D2D8D2; --silt:#ECEEE8; --silt2:#F5F6F2; --paper:#FFFFFF;
+  --river:#0C1F2B; --deep:#08161F; --rink:#F2F4F0; --rsoft:#B9C7CC; --rmute:#7E949D; --rline:#24404F;
+  --gold:#E9B23F; --gold2:#F5CF77; --goldt:#9A6B05; --goldbg:#FBF3DF;
+  --it:#2F6FDB; --net:#11907F; --sur:#D2533A; --dc:#7A55E0; --svc:#4C9A2C;
+  --itl:#78A9FF; --netl:#3FC1B0; --surl:#F2836B; --dcl:#B192FF; --svcl:#9AD26E;
+  --base:#AEB9BA;
+  --disp:"Fraunces","Noto Serif","Nirmala UI",Georgia,serif;
+  --body:"Hanken Grotesk","Noto Sans","Segoe UI","Nirmala UI",system-ui,sans-serif;
+}
+@page{size:A4;margin:0}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#5b6669}
+body{font:400 10pt/1.52 var(--body);color:var(--ink);-webkit-print-color-adjust:exact;print-color-adjust:exact;font-variant-numeric:lining-nums}
+@media screen{.page{margin:10mm auto;box-shadow:0 10px 40px rgba(0,0,0,.35)}}
+
+.page{position:relative;width:210mm;height:297mm;overflow:hidden;background:var(--paper);padding:17mm 17mm 20mm;page-break-after:always;break-after:page}
+.page:last-child{page-break-after:auto;break-after:auto}
+.foot{position:absolute;left:17mm;right:17mm;bottom:9mm;display:flex;justify-content:space-between;font:500 7.4pt/1 var(--body);color:var(--mute);border-top:1px solid var(--line);padding-top:3.2mm}
+.foot b{font-weight:600;color:var(--soft)}
+
+/* headings */
+.kick{font:600 8.2pt/1.2 var(--body);color:var(--goldt);margin-bottom:3mm}
+h1{font:560 29pt/1.04 var(--disp);letter-spacing:-.012em;color:var(--ink);margin-bottom:5mm;font-variation-settings:"opsz" 96}
+h1 .b2{display:block;color:var(--mute)}
+h2{font:580 14.4pt/1.18 var(--disp);color:var(--ink);margin:0 0 1.8mm;letter-spacing:-.005em}
+h3{font:700 10pt/1.3 var(--body);color:var(--ink);margin:0 0 1mm}
+p{margin:0 0 2.4mm;color:var(--soft)}
+p.lede{font-size:11.8pt;line-height:1.48;color:var(--ink);max-width:150mm;margin-bottom:5mm}
+b,strong{font-weight:700;color:var(--ink)}
+.small{font-size:8.2pt;line-height:1.45;color:var(--mute)}
+.num{font-family:var(--disp);font-weight:560;letter-spacing:-.01em;font-variant-numeric:lining-nums}
+.gold{color:var(--goldt)}
+.hr{height:1px;background:var(--line);margin:6mm 0}
+
+/* layout */
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:7mm}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:6mm}
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:5mm}
+.g5{display:grid;grid-template-columns:repeat(5,1fr);gap:4mm}
+.g64{display:grid;grid-template-columns:1.45fr 1fr;gap:8mm}
+.g46{display:grid;grid-template-columns:1fr 1.45fr;gap:8mm}
+.mt{margin-top:5mm}.mt2{margin-top:8mm}.mb{margin-bottom:5mm}
+
+/* label chips, as in the deck */
+.lb{display:inline-flex;align-items:center;gap:1.4mm;font:600 6.8pt/1 var(--body);padding:1.1mm 2.2mm;border-radius:10mm;border:1px solid;vertical-align:.4mm;white-space:nowrap}
+.lb::before{content:"";width:1.3mm;height:1.3mm;border-radius:50%;background:currentColor}
+.lb.sim{color:var(--it);border-color:#B9CDF2;background:#F2F6FD}
+.lb.src{color:var(--net);border-color:#AEDDD6;background:#EFF9F7}
+.lb.tgt{color:var(--goldt);border-color:#EBD39B;background:var(--goldbg)}
+.lb.ill{color:var(--soft);border-color:var(--line);background:var(--silt2)}
+
+/* stat blocks */
+.stat .v{font:560 27pt/1 var(--disp);color:var(--ink);letter-spacing:-.015em;white-space:nowrap}
+.stat .v.g{color:var(--goldt)}
+.stat .v small{font-size:13pt;margin-left:1mm}
+.stat p{font-size:8.8pt;line-height:1.4;margin:1.6mm 0 0;color:var(--soft)}
+.rule-top{border-top:1px solid var(--line);padding-top:3.2mm}
+
+/* cards and panels */
+.panel{background:var(--silt2);border:1px solid var(--line);border-radius:3mm;padding:4.5mm 5mm}
+.panel.gold{background:var(--goldbg);border-color:#EBD39B}
+.panel.dark{background:var(--river);border-color:var(--river);color:var(--rink)}
+.panel.dark p{color:var(--rsoft)} .panel.dark b{color:var(--rink)}
+.item{border-top:1px solid var(--line);padding:3mm 0 0}
+.item h3{display:flex;align-items:baseline;gap:2mm}
+.dot{display:inline-block;width:2.4mm;height:2.4mm;border-radius:50%;flex:none;transform:translateY(.2mm)}
+.n{display:inline-flex;align-items:center;justify-content:center;width:5.4mm;height:5.4mm;border-radius:50%;background:var(--ink);color:#fff;font:700 7.6pt/1 var(--body);flex:none}
+.n.g{background:var(--gold);color:#1A1405}
+
+/* tables */
+table{width:100%;border-collapse:collapse;font-size:8.8pt;line-height:1.35}
+th{font:600 7.8pt/1.25 var(--body);color:var(--mute);text-align:left;padding:0 2mm 1.6mm 0;border-bottom:1px solid var(--ink);vertical-align:bottom}
+td{padding:1.7mm 2mm 1.7mm 0;border-bottom:1px solid var(--line);color:var(--soft);vertical-align:top}
+td b{color:var(--ink)}
+td.r,th.r{text-align:right;padding-right:0;font-variant-numeric:tabular-nums}
+tr.me td{color:var(--ink);font-weight:600}
+tr.me td:first-child{box-shadow:inset 1mm 0 0 var(--gold);padding-left:2.4mm}
+.bar{display:inline-block;height:2mm;border-radius:1mm;background:var(--gold);vertical-align:middle}
+.bar.b{background:var(--base)}
+
+/* figures */
+figure{margin:0}
+figure svg{display:block;width:100%;height:auto;overflow:visible}
+figcaption{font-size:8pt;line-height:1.4;color:var(--mute);margin-top:2mm}
+.shot{width:100%;border-radius:2.2mm;border:1px solid #1d3442;display:block;box-shadow:0 6mm 12mm -8mm rgba(12,31,43,.55)}
+svg text{font-family:var(--body)}
+svg .ax{font-size:8px;fill:var(--mute)}
+svg .lab{font-size:9px;font-weight:600;fill:var(--ink)}
+svg .gl{stroke:var(--line);stroke-width:1}
+
+/* pills and flows */
+.pill{display:inline-block;font:600 7.6pt/1 var(--body);padding:1.5mm 2.6mm;border-radius:10mm;background:#fff;border:1px solid var(--line);color:var(--ink);margin:0 1.2mm 1.4mm 0}
+.pill.have{background:var(--ink);color:#fff;border-color:var(--ink)}
+.pill.miss{border-style:dashed;border-color:var(--goldt);color:var(--goldt);background:var(--goldbg)}
+.pill.opt{color:var(--mute)}
+ul.ticks{list-style:none}
+ul.ticks li{position:relative;padding-left:4.4mm;margin-bottom:1.8mm;color:var(--soft)}
+ul.ticks li::before{content:"";position:absolute;left:0;top:1.7mm;width:2mm;height:2mm;border-radius:50%;background:var(--gold)}
+ul.ticks.grey li::before{background:var(--base)}
+
+/* cover */
+.cover{background:var(--river);color:var(--rink);padding:0}
+.cover .art{position:absolute;left:0;right:0;top:64mm;height:92mm}
+.cover .art svg{width:100%;height:100%;display:block}
+.cover .top{position:absolute;left:17mm;right:17mm;top:15mm;display:flex;justify-content:space-between;font:500 8pt/1.45 var(--body);color:var(--rsoft)}
+.cover .top b{color:var(--rink)}
+.cover .mark{position:absolute;left:17mm;top:34mm}
+.cover .deva{font:400 17pt/1 "Tiro Sangam",var(--disp);color:var(--gold);display:block;margin-bottom:1mm}
+.cover .word{font:560 46pt/1 var(--disp);letter-spacing:-.02em;color:var(--rink)}
+.cover .title{position:absolute;left:17mm;right:17mm;top:166mm}
+.cover .title h1{font-size:33pt;color:var(--rink);margin-bottom:5mm}
+.cover .title h1 .b2{color:var(--gold2)}
+.cover .title p{font-size:11pt;line-height:1.5;color:var(--rsoft);max-width:150mm}
+.cover .bottom{position:absolute;left:17mm;right:17mm;bottom:15mm;display:grid;grid-template-columns:1fr 1fr;gap:10mm;font:400 8.2pt/1.5 var(--body);color:var(--rsoft);border-top:1px solid var(--rline);padding-top:4mm}
+.cover .bottom b{color:var(--rink);font-weight:600}
+.cover .note{font-size:7.6pt;color:var(--rmute)}

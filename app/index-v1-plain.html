@@ -1,0 +1,573 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sangam prototype, synthetic data</title>
+<style>
+@font-face{font-family:'Fraunces';font-style:normal;font-weight:400 700;font-display:block;src:url(fonts/Fraunces-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Fraunces';font-style:normal;font-weight:400 700;font-display:block;src:url(fonts/Fraunces-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Hanken Grotesk';font-style:normal;font-weight:400 800;font-display:block;src:url(fonts/HankenGrotesk-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Hanken Grotesk';font-style:normal;font-weight:400 800;font-display:block;src:url(fonts/HankenGrotesk-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+:root{
+  --river:#0C1F2B; --river2:#163243; --bg:#EEF0EB; --panel:#FFFFFF; --line:#DCE1DB; --line2:#E9ECE7;
+  --ink:#0C1F2B; --soft:#3F5560; --mute:#6F838B; --faint:#9AA9AE;
+  --gold:#E9B23F; --gold2:#F5CF77; --golds:#A87708; --goldbg:#FBF3DF; --gold-ink:#1A1405;
+  --it:#2F6FDB; --net:#11907F; --sur:#D2533A; --dc:#7A55E0; --svc:#4C9A2C;
+  --itb:#E7EFFD; --netb:#E1F3F0; --surb:#FCEAE5; --dcb:#EFEAFD; --svcb:#E9F4E3;
+  --crit:#D23F33; --critb:#FCE7E4; --warn:#C7741F; --warnb:#FBEEDD; --ok:#1F8A55; --okb:#E2F3EA;
+  --disp:'Fraunces',Georgia,serif; --body:'Hanken Grotesk',system-ui,'Segoe UI',sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{font:500 14px/1.4 var(--body);color:var(--ink);background:var(--bg);font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
+button{font:inherit;cursor:pointer;border:none;background:none;color:inherit}
+button:focus-visible,a:focus-visible,select:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.top{height:58px;background:var(--river);color:#F2F4F0;display:flex;align-items:center;gap:26px;padding:0 22px;position:sticky;top:0;z-index:20}
+.brand{display:flex;align-items:baseline;gap:12px}
+.wm{font:600 26px/1 var(--disp);letter-spacing:-.02em}
+.wm i{font-style:normal;color:var(--gold2)}
+.env{font:600 11.5px/1 var(--body);color:#9FB1B8;border:1px solid #33505F;border-radius:20px;padding:4px 9px}
+.tabs{display:flex;gap:4px;margin-left:8px}
+.tabs button{padding:8px 14px;border-radius:8px;font-weight:600;color:#B9C7CC}
+.tabs button:hover{background:#163243;color:#fff}
+.tabs button.on{background:#F2F4F0;color:var(--river)}
+.ctl{margin-left:auto;display:flex;align-items:center;gap:8px}
+.ctl .today{font:600 13px/1.2 var(--body);color:#B9C7CC;margin-right:6px;text-align:right}
+.ctl .today b{display:block;color:#fff;font-size:14px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border-radius:8px;font-weight:700;font-size:13.5px;border:1px solid var(--line);background:var(--panel);color:var(--ink)}
+.btn:hover{border-color:#B9C3BC}
+.btn.pri{background:var(--gold);border-color:var(--gold);color:var(--gold-ink)}
+.btn.pri:hover{background:#F0BF55}
+.btn.dark{background:#163243;border-color:#2A4A5B;color:#F2F4F0}
+.btn.dark:hover{background:#1D3E52}
+.btn.sig{background:var(--gold);border-color:var(--gold);color:var(--gold-ink)}
+.btn.ghost{background:transparent;border-color:#33505F;color:#B9C7CC}
+.btn[disabled]{opacity:.45;cursor:default}
+.who{display:flex;align-items:center;gap:10px;padding:5px 12px 5px 5px;border-radius:24px;background:#163243}
+.who .av{width:30px;height:30px;border-radius:50%;background:var(--gold);color:var(--gold-ink);font:700 13px/30px var(--body);text-align:center}
+.who b{display:block;font-size:13.5px;color:#fff}
+.who span{font-size:11.5px;color:#9FB1B8}
+main{padding:20px 22px 30px;max-width:1500px;margin:0 auto}
+.h2{font:500 28px/1.1 var(--disp);letter-spacing:-.01em}
+.sub{color:var(--mute);font-weight:500;margin-top:4px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px}
+.k{font:700 12px/1.2 var(--body);color:var(--mute)}
+.pill{display:inline-flex;align-items:center;gap:6px;font:700 11.5px/1 var(--body);padding:5px 8px;border-radius:6px;white-space:nowrap}
+.pill.solution{background:var(--goldbg);color:var(--golds)}
+.pill.next_product{background:var(--itb);color:var(--it)}
+.pill.renewal{background:var(--svcb);color:var(--svc)}
+.sla{font:700 12px/1 var(--body);padding:5px 8px;border-radius:6px;white-space:nowrap}
+.sla.ok{background:var(--line2);color:var(--soft)}
+.sla.reminder{background:var(--warnb);color:var(--warn)}
+.sla.escalated{background:var(--critb);color:var(--crit)}
+.sla.reassigned{background:var(--crit);color:#fff}
+.sla.done{background:var(--okb);color:var(--ok)}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;flex:none}
+.num{font-family:var(--disp);font-variant-numeric:lining-nums tabular-nums}
+
+/* MY DAY */
+.day{display:grid;grid-template-columns:minmax(0,1fr) 560px;gap:18px;align-items:start}
+.dayhd{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:14px}
+.dayhd .stats{display:flex;gap:26px}
+.dayhd .stats div{text-align:right}
+.dayhd .stats b{display:block;font:500 26px/1 var(--disp)}
+.dayhd .stats span{font-size:12.5px;color:var(--mute);font-weight:600}
+.list{overflow:hidden}
+.lh,.lr{display:grid;grid-template-columns:34px minmax(0,1.6fr) 106px 92px 120px 96px;gap:12px;align-items:center;padding:0 16px}
+.lh{height:40px;border-bottom:1px solid var(--line);font:700 11.5px/1 var(--body);color:var(--mute)}
+.lr{min-height:62px;border-bottom:1px solid var(--line2);cursor:pointer;position:relative}
+.lr:last-child{border-bottom:none}
+.lr:hover{background:#F7F8F5}
+.lr.sel{background:var(--goldbg)}
+.lr.sel::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--gold)}
+.lr .rk{font:500 20px/1 var(--disp);color:var(--faint)}
+.lr .ac b{display:block;font-weight:700;font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lr .ac span{display:block;font-size:12.5px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px}
+.lr .val{font:600 15px/1 var(--body)}
+.pw{display:flex;align-items:center;gap:8px;font-weight:700;font-size:13px}
+.pw i{display:block;height:6px;border-radius:3px;background:var(--river2);opacity:.85}
+.lr.fresh{animation:fresh 2.4s ease-out}
+@keyframes fresh{0%{background:#FBE7B5}100%{background:var(--goldbg)}}
+.lr .st{font:700 12px/1 var(--body);color:var(--ok)}
+.empty{padding:40px;text-align:center;color:var(--mute)}
+
+.det{padding:20px 22px;position:sticky;top:76px;max-height:calc(100vh - 96px);overflow:auto}
+.det .t{font:500 26px/1.1 var(--disp);letter-spacing:-.01em;margin-top:10px}
+.det .a{color:var(--soft);font-weight:600;margin-top:5px}
+.det .a button{color:var(--it);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.kp{display:grid;grid-template-columns:repeat(4,1fr);margin-top:16px;border-top:1px solid var(--line2);border-bottom:1px solid var(--line2)}
+.kp div{padding:12px 0}
+.kp div+div{padding-left:14px;border-left:1px solid var(--line2)}
+.kp b{display:block;font:500 24px/1 var(--disp)}
+.kp span{font-size:12px;color:var(--mute);font-weight:600}
+.sec{margin-top:18px}
+.sec>.k{margin-bottom:8px;display:flex;justify-content:space-between}
+.roles{display:flex;flex-wrap:wrap;gap:6px}
+.role{display:inline-flex;align-items:center;gap:7px;font:700 12.5px/1 var(--body);padding:7px 10px;border-radius:20px;border:1.5px solid}
+.role.miss{border-style:dashed;background:transparent!important}
+.role.opt{opacity:.7}
+.why div{display:grid;grid-template-columns:1fr 110px;gap:12px;align-items:center;padding:7px 0;border-bottom:1px solid var(--line2);font-weight:600;color:var(--ink)}
+.why i{display:block;height:8px;border-radius:4px;background:var(--gold);justify-self:end}
+.bom{width:100%;border-collapse:collapse}
+.bom td,.bom th{padding:7px 0;border-bottom:1px solid var(--line2);text-align:left;font-weight:600}
+.bom th{font:700 11.5px/1 var(--body);color:var(--mute);padding-bottom:7px}
+.bom td.r,.bom th.r{text-align:right}
+.bom tr.tot td{border-bottom:none;font-weight:800;padding-top:9px}
+.route{display:grid;grid-template-columns:1fr 1fr;gap:8px 18px}
+.route div span{display:block;font-size:12px;color:var(--mute);font-weight:600}
+.route div b{font-weight:700}
+.acts{display:flex;gap:8px;margin-top:20px;flex-wrap:wrap}
+.acts .btn{flex:1;justify-content:center}
+.nn{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.nn button{padding:7px 10px;border-radius:20px;border:1px solid var(--line);font-weight:600;font-size:12.5px;background:#fff}
+.nn button:hover{border-color:var(--ink)}
+.hist{margin-top:6px}
+.hist div{display:grid;grid-template-columns:86px 1fr;gap:10px;padding:5px 0;font-size:13px;color:var(--soft)}
+.hist div b{color:var(--ink);font-weight:700}
+.hist div span:first-child{color:var(--mute);font-weight:600}
+.state{display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border-radius:8px;background:var(--okb);color:var(--ok);font-weight:700;margin-top:18px}
+
+/* SIGNAL OVERLAY */
+.sigbox{position:fixed;right:22px;top:72px;width:430px;background:var(--river);color:#F2F4F0;border-radius:14px;padding:18px 20px;z-index:40;box-shadow:0 30px 60px -20px rgba(12,31,43,.6);transform:translateY(-12px);opacity:0;transition:opacity .25s,transform .25s;pointer-events:none}
+.sigbox.on{opacity:1;transform:none;pointer-events:auto}
+.sigbox .k{color:var(--gold2)}
+.sigbox .tx{font:500 19px/1.3 var(--disp);margin-top:8px}
+.sigbox .src{font-size:12px;color:#9FB1B8;margin-top:6px}
+.sigbox ol{list-style:none;margin-top:14px;border-top:1px solid #2A4A5B;padding-top:10px}
+.sigbox li{display:grid;grid-template-columns:22px 1fr;gap:8px;padding:6px 0;color:#7E949D;font-weight:600;transition:color .2s}
+.sigbox li.on{color:#F2F4F0}
+.sigbox li i{width:16px;height:16px;border-radius:50%;border:2px solid #3B5562;margin-top:1px}
+.sigbox li.on i{background:var(--gold);border-color:var(--gold)}
+.sigbox li small{display:block;color:#9FB1B8;font-weight:500}
+
+/* ACCOUNT */
+.acc{display:grid;grid-template-columns:400px minmax(0,1fr);gap:18px;align-items:start}
+.acc .card{padding:20px 22px}
+.acc .id .t{font:500 30px/1.05 var(--disp);letter-spacing:-.01em}
+.cases{display:flex;gap:8px;align-items:center}
+.cases .btn{flex-direction:column;align-items:flex-start;gap:2px;padding:7px 12px}
+.cases .btn small{font-size:11px;font-weight:600;opacity:.75}
+.cases select{font:600 13px var(--body);padding:9px 10px;border-radius:8px;border:1px solid var(--line);background:#fff;max-width:230px;color:var(--ink)}
+.banner{margin-bottom:16px;padding:14px 18px;border-radius:10px;background:var(--river);color:#E6ECEE;font-weight:500;line-height:1.45}
+.banner b{color:var(--gold2)}
+.idrows{margin-top:14px;display:grid;grid-template-columns:1fr 1fr;gap:10px 16px}
+.idrows span{display:block;font-size:12px;color:var(--mute);font-weight:600}
+.idrows b{font-weight:700}
+.merged{margin-top:16px}
+.merged>div:not(.k){display:grid;grid-template-columns:10px 1fr auto;gap:10px;align-items:center;padding:8px 0;border-top:1px solid var(--line2);font-size:13px}
+.merged>div:not(.k) b{font-weight:700}
+.merged>div:not(.k) small{display:block;color:var(--mute);font-weight:500}
+.merged .m{font:700 11.5px/1 var(--body);color:var(--ok);background:var(--okb);padding:4px 7px;border-radius:5px}
+.wallet{margin-top:6px}
+.wallet .bar{height:16px;border-radius:8px;background:var(--line2);overflow:hidden;display:flex;margin-top:10px}
+.wallet .bar i{display:block;height:100%}
+.wallet .lg{display:flex;flex-wrap:wrap;gap:12px;margin-top:10px;font-size:12.5px;font-weight:600;color:var(--soft)}
+.wallet .lg span{display:inline-flex;align-items:center;gap:6px}
+.rgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.rc{border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.rc.hot{border-color:var(--gold);background:var(--goldbg)}
+.rc .n{display:flex;justify-content:space-between;font-weight:800}
+.rc .cv{height:6px;border-radius:3px;background:var(--line2);margin:9px 0 9px}
+.rc .cv i{display:block;height:100%;border-radius:3px;background:var(--river2)}
+.rc.hot .cv i{background:var(--gold)}
+.rc .roles .role{font-size:11.5px;padding:5px 8px}
+.tl{width:100%;border-collapse:collapse}
+.tl td{padding:8px 0;border-bottom:1px solid var(--line2);font-weight:600}
+.tl td.r{text-align:right}
+.tl td.m{color:var(--mute);width:84px}
+.sigl div{display:grid;grid-template-columns:84px 1fr;gap:10px;padding:8px 0;border-bottom:1px solid var(--line2);font-weight:600}
+.sigl div span{color:var(--mute)}
+
+/* REGION */
+.kpis{display:grid;grid-template-columns:repeat(5,1fr);gap:0;overflow:hidden}
+.kpis div{padding:16px 18px}
+.kpis div+div{border-left:1px solid var(--line2)}
+.kpis b{display:block;font:500 34px/1 var(--disp);letter-spacing:-.01em}
+.kpis b.c{color:var(--crit)}
+.kpis b.g{color:var(--golds)}
+.kpis span{font-size:12.5px;color:var(--mute);font-weight:600}
+.reg{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:18px;margin-top:18px;align-items:start}
+.reg .card{padding:18px 20px}
+.esc{display:grid;grid-template-columns:minmax(0,1fr) 120px 94px 168px;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line2)}
+.esc b{display:block;font-weight:700}
+.esc small{display:block;color:var(--mute);font-weight:600;font-size:12.5px}
+.esc .b2{display:flex;gap:6px;justify-content:flex-end}
+.esc .b2 .btn{padding:6px 10px;font-size:12.5px}
+.fun div{display:grid;grid-template-columns:110px 1fr 56px;gap:10px;align-items:center;margin-top:8px;font-weight:700;font-size:13px}
+.fun i{display:block;height:22px;border-radius:4px;background:var(--river2)}
+.fun div:last-child i{background:var(--gold)}
+.fun div b{text-align:right}
+.reps{width:100%;border-collapse:collapse}
+.reps th{font:700 11.5px/1 var(--body);color:var(--mute);text-align:left;padding:0 0 8px;border-bottom:1px solid var(--line)}
+.reps td{padding:9px 0;border-bottom:1px solid var(--line2);font-weight:600}
+.reps th.r,.reps td.r{text-align:right}
+.reps td.c{color:var(--crit);font-weight:800}
+.merge div{padding:9px 0;border-bottom:1px solid var(--line2);font-weight:600}
+.merge div small{display:block;color:var(--mute);font-weight:500}
+.cap{display:flex;align-items:center;gap:12px;margin-top:12px;font-weight:600;color:var(--soft)}
+.cap input{accent-color:var(--gold);width:160px}
+
+/* ENGINE */
+.eng{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:18px;align-items:start}
+.eng .card{padding:20px 22px}
+.hb{display:grid;grid-template-columns:170px 1fr;gap:14px;align-items:center;margin-top:14px}
+.hb b{font-weight:800}
+.hb small{display:block;color:var(--mute);font-weight:600}
+.hb .t{display:flex;align-items:center;gap:10px}
+.hb .t i{display:block;height:28px;border-radius:5px;background:#B7C3C7}
+.hb.me .t i{background:var(--gold)}
+.hb .t span{font:500 24px/1 var(--disp)}
+.mets{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:20px;border-top:1px solid var(--line2);padding-top:16px}
+.mets b{display:block;font:500 28px/1 var(--disp)}
+.mets span{font-size:12.5px;color:var(--mute);font-weight:600}
+.split{display:flex;height:34px;border-radius:6px;overflow:hidden;margin-top:12px;font:700 12px/34px var(--body);text-align:center}
+.caveat{margin-top:16px;padding:12px 14px;border-radius:8px;background:var(--itb);color:#234E9A;font-weight:600;font-size:13px}
+.law div{display:grid;grid-template-columns:120px 1fr;gap:12px;padding:10px 0;border-bottom:1px solid var(--line2);font-weight:600}
+.law div b{color:var(--ink)}
+.law div span{color:var(--soft)}
+
+.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);background:var(--river);color:#F2F4F0;padding:12px 18px;border-radius:10px;font-weight:600;opacity:0;transition:all .25s;z-index:60;max-width:640px}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.modal{position:fixed;inset:0;background:rgba(12,31,43,.55);display:none;align-items:center;justify-content:center;z-index:50}
+.modal.on{display:flex}
+.doc{width:680px;max-height:86vh;overflow:auto;background:#fff;border-radius:14px;padding:28px 32px}
+.doc .hd{display:flex;justify-content:space-between;align-items:flex-start}
+.doc .t{font:500 26px/1.1 var(--disp)}
+.doc .note{margin-top:16px;padding:12px 14px;border-radius:8px;background:var(--goldbg);font-weight:600;color:var(--soft);font-size:13px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="brand"><span class="wm">Sangam</span><span class="env">Prototype, synthetic data</span></div>
+  <nav class="tabs" id="tabs">
+    <button data-view="rep">My day</button><button data-view="account">Account</button><button data-view="head">Region</button><button data-view="engine">Engine</button>
+  </nav>
+  <div class="ctl">
+    <div class="today" id="today"></div>
+    <button class="btn sig" id="btnSignal" title="Shortcut: S">Play today's signal</button>
+    <button class="btn dark" id="btnDay" title="Shortcut: D">+1 day</button>
+    <button class="btn ghost" id="btnReset" title="Shortcut: R">Reset</button>
+    <div class="who" id="who"></div>
+  </div>
+</header>
+<main id="main"></main>
+<div class="sigbox" id="sigbox"></div>
+<div class="toast" id="toast"></div>
+<div class="modal" id="modal"></div>
+<script src="data/sangam-data.js"></script>
+<script>
+"use strict";
+const D = window.SANGAM;
+if (!D) document.getElementById("main").innerHTML = '<div class="empty">Data file missing: run <b>python engine/run.py</b> to create app/data/sangam-data.js</div>';
+const KEY = "sangam-demo-v1";
+const REP_NAME = "Priya R.";
+const HEAD_NAME = D?.head?.rep || "Arjun Mehta";
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const inr = (x, d=0) => Number(x || 0).toLocaleString("en-IN", {maximumFractionDigits:d, minimumFractionDigits:d});
+const L = v => v >= 100 ? `₹${inr(v / 100, 2)} Cr` : `₹${inr(v, 1)} L`;
+const LL = v => v >= 100 ? `₹${inr(v / 100, 2)} Cr` : `₹${inr(v, 1)} lakh`;
+const DIVC = {"Enterprise IT":["--it","--itb"],"Networking":["--net","--netb"],"Surveillance":["--sur","--surb"],"Data Centre & Power":["--dc","--dcb"],"Software & Services":["--svc","--svcb"]};
+const DIVN = {}; (D?.meta?.divisions || []).forEach(d => DIVN[d.id] = d.name);
+const dname = d => DIVN[d] || d || "";
+const divKey = d => { const n = dname(d); return Object.keys(DIVC).find(k => n.toLowerCase().slice(0, 6) === k.toLowerCase().slice(0, 6)); };
+const dcol = d => { const k = divKey(d); return k ? `var(${DIVC[k][0]})` : "var(--mute)"; };
+const dbg = d => { const k = divKey(d); return k ? `var(${DIVC[k][1]})` : "var(--line2)"; };
+const CATS = {}; (D?.meta?.categories || []).forEach(c => { CATS[c.id] = c; CATS[c.name] = c; });
+const catName = id => CATS[id]?.name || id;
+const catDiv = id => CATS[id]?.division;
+const RECIPES = {}; (D?.meta?.recipes || []).forEach(r => { RECIPES[r.id] = r; RECIPES[r.name] = r; });
+const recipeName = id => RECIPES[id]?.name || id;
+const REPS = {}; (D?.reps || []).forEach(r => { REPS[r.id] = r; REPS[r.name] = r; });
+const repName = x => REPS[x]?.name || x;
+const ACC = {}; (D?.accounts || []).forEach(a => ACC[a.id] = a);
+const HERO = D?.demo?.hero_opportunity;
+const TYPE = {solution:"Solution", next_product:"Next product", renewal:"Renewal"};
+const OPEN = new Set(["new","assigned","open","escalated","reassigned"]);
+const TODAY = new Date((D?.meta?.today || "2026-12-08") + "T09:00:00");
+
+let st = load();
+function fresh(){ return {day:0, signal:false, over:{}, hist:{}, view:"rep", sel:null, acct:(HERO?.account_id || "A-0001"), cap:10}; }
+function load(){ try { return Object.assign(fresh(), JSON.parse(localStorage.getItem(KEY)) || {}); } catch(e){ return fresh(); } }
+let save = function(){ localStorage.setItem(KEY, JSON.stringify(st)); };
+window.addEventListener("storage", e => { if (e.key === KEY) { st = load(); render(); } });
+
+function allOpps(){
+  const list = (D?.opportunities || []).slice();
+  if (HERO && !list.find(o => o.id === HERO.id)) list.push(HERO);
+  return list;
+}
+function opp(id){ return allOpps().find(o => o.id === id); }
+function stat(o){ return st.over[o.id]?.status || o.status || "new"; }
+function owner(o){ return st.over[o.id]?.owner || o.owner; }
+function age(o){ return (o.age_days || 0) + st.day; }
+function slaState(o){
+  const s = stat(o);
+  if (["won","lost","not_now"].includes(s)) return "done";
+  if (!OPEN.has(s)) return "ok";
+  if (o.id === HERO?.id) { const a = st.day; return a >= 10 ? "reassigned" : a >= 5 ? "escalated" : a >= 2 ? "reminder" : "ok"; }
+  const a = age(o); return a >= 10 ? "reassigned" : a >= 5 ? "escalated" : a >= 2 ? "reminder" : "ok";
+}
+const SLA_TXT = {ok:"On time", reminder:"Reminder sent", escalated:"With sales head", reassigned:"Reassigned", done:"Closed"};
+function slaChip(o){
+  const s = slaState(o), stt = stat(o);
+  if (!OPEN.has(stt) && s !== "done") return `<span class="sla done">${esc(cap1(stt))}</span>`;
+  if (s === "ok" && OPEN.has(stt)) { const left = Math.max(0, 2 - (o.id === HERO?.id ? st.day : age(o))); return `<span class="sla ok">${left * 24 || 48} h left</span>`; }
+  return `<span class="sla ${s}">${SLA_TXT[s]}</span>`;
+}
+const cap1 = s => String(s).replace(/_/g, " ").replace(/^./, c => c.toUpperCase());
+const isoDay = d => /^\d{4}-\d{2}-\d{2}$/.test(d || "") ? new Date(d + "T09:00:00").toLocaleDateString("en-IN", {day:"numeric", month:"short"}) : d;
+const splitTxt = c => !c ? "100% owner" : typeof c === "string" ? c : Object.entries(c).map(([k, v]) => `${repName(k)} ${v}%`).join(", ");
+function log(id, event, by){ (st.hist[id] = st.hist[id] || []).push({day: dayLabel(st.day), event, by}); }
+function dayLabel(d){ const t = new Date(TODAY); t.setDate(t.getDate() + d); return t.toLocaleDateString("en-IN", {day:"numeric", month:"short"}); }
+function setStatus(id, status, by, event){ st.over[id] = Object.assign(st.over[id] || {}, {status}); log(id, event || cap1(status), by || REP_NAME); save(); render(); }
+
+function repList(){
+  return allOpps().filter(o => repName(owner(o)) === REP_NAME)
+    .filter(o => o.id !== HERO?.id || st.signal)
+    .filter(o => !["lost","not_now","won"].includes(stat(o)) || st.over[o.id])
+    .sort((a, b) => b.ev_lakh - a.ev_lakh).slice(0, st.cap);
+}
+
+/* ---------- MY DAY ---------- */
+function vRep(){
+  const list = repList();
+  if (!st.sel || !list.find(o => o.id === st.sel)) st.sel = list[0]?.id || null;
+  const o = opp(st.sel);
+  const pipe = list.reduce((s, x) => s + (x.value_lakh || 0), 0);
+  const ev = list.reduce((s, x) => s + (x.ev_lakh || 0), 0);
+  const me = REPS[REP_NAME] || {};
+  return `<div class="dayhd"><div><div class="h2">Good morning, Priya. Here are today's ${list.length}.</div><div class="sub">${esc(dname(me.division) || "Enterprise IT")}, ${esc(me.city || "Pune")}. Every division's accounts, ranked by expected value: chance to win × margin × fit.</div></div>
+  <div class="stats"><div><b class="num">${L(pipe)}</b><span>on today's list</span></div><div><b class="num">${L(ev)}</b><span>expected margin</span></div></div></div>
+  <div class="day"><div class="panel list"><div class="lh"><span>#</span><span>Account and opportunity</span><span>Type</span><span>Value</span><span>Chance to win</span><span>Clock</span></div>
+  ${list.map((x, i) => row(x, i)).join("") || '<div class="empty">Nothing on your list today.</div>'}</div>
+  <div class="panel det">${o ? detail(o) : '<div class="empty">Pick an opportunity.</div>'}</div></div>`;
+}
+function row(o, i){
+  const a = ACC[o.account_id] || {};
+  const fresh = st.justAdded === o.id ? " fresh" : "";
+  return `<div class="lr${o.id === st.sel ? " sel" : ""}${fresh}" data-sel="${o.id}"><span class="rk">${i + 1}</span>
+  <div class="ac"><b>${esc(a.name || o.account_id)}</b><span>${esc(o.title)}</span></div>
+  <span><span class="pill ${o.type}">${TYPE[o.type] || o.type}</span></span>
+  <span class="val">${L(o.value_lakh)}</span>
+  <span class="pw"><i style="width:${Math.round(o.p_win * 64)}px"></i>${Math.round(o.p_win * 100)}%</span>
+  <span>${slaChip(o)}</span></div>`;
+}
+function roleRows(recipeId, ownedList){
+  const rec = RECIPES[recipeId]; const owned = new Set(ownedList || []);
+  if (!rec) return (ownedList || []).map(c => ({cat: c, has: true, core: true}));
+  return rec.roles.map(r => { const alt = (r.alt || []).find(x => owned.has(x)); const has = owned.has(r.category) || !!alt; return {cat: alt || r.category, has, core: r.core !== false}; });
+}
+function roleChip(r){
+  const d = catDiv(r.cat);
+  return `<span class="role${r.has ? "" : " miss"}${r.core ? "" : " opt"}" style="border-color:${dcol(d)};color:${dcol(d)};background:${dbg(d)}"><span class="dot" style="background:${r.has ? dcol(d) : "transparent"};border:1.5px solid ${dcol(d)}"></span>${esc(catName(r.cat))}${r.core ? "" : " (optional)"}</span>`;
+}
+function rolesFor(o){
+  const a = ACC[o.account_id]; if (!a || !o.recipe) return "";
+  const cov = (a.recipes || []).find(r => r.recipe === o.recipe);
+  const rows = roleRows(o.recipe, cov?.owned);
+  const core = rows.filter(r => r.core); const k = core.filter(r => r.has).length;
+  return `<div class="sec"><div class="k"><span>${esc(recipeName(o.recipe))} recipe</span><span>${k} of ${core.length} core pieces bought from CNL</span></div><div class="roles">${rows.map(roleChip).join("")}</div></div>`;
+}
+function detail(o){
+  const a = ACC[o.account_id] || {};
+  const s = stat(o);
+  const rs = (o.reasons || []).slice(0, 4); const mx = Math.max(...rs.map(r => Math.abs(r.contribution || 0)), 1e-6);
+  const bom = o.bom || []; const tot = bom.reduce((t, b) => t + b.qty * b.unit_price, 0);
+  const co = (o.co_owners || []).map(repName).join(", ") || "none";
+  const hist = [...(o.history || []).map(h => ({...h, day: isoDay(h.day)})), ...(st.hist[o.id] || [])];
+  let acts;
+  if (OPEN.has(s)) acts = `<div class="acts"><button class="btn pri" data-act="accept">Accept</button><button class="btn" data-act="quote">Draft quote</button><button class="btn" data-act="nn">Not now</button></div><div class="nn" id="nn" hidden>${["Bought elsewhere","Budget next quarter","Wrong contact","Partner owns this","Other"].map(r => `<button data-nn="${r}">${r}</button>`).join("")}</div>`;
+  else if (s === "accepted") acts = `<div class="acts"><button class="btn pri" data-act="quote">Draft quote</button><button class="btn" data-act="won">Mark won</button><button class="btn" data-act="lost">Mark lost</button></div>`;
+  else if (s === "quoted") acts = `<div class="acts"><button class="btn pri" data-act="won">Mark won</button><button class="btn" data-act="lost">Mark lost</button></div>`;
+  else acts = `<div class="state">${esc(cap1(s))}${st.over[o.id]?.reason ? `: ${esc(st.over[o.id].reason)}` : ""}</div>`;
+  return `<span class="pill ${o.type}">${TYPE[o.type] || o.type}</span>
+  <div class="t">${esc(o.title)}</div>
+  <div class="a"><button data-acct="${o.account_id}">${esc(a.name || o.account_id)}</button>, ${esc(a.city || "")}. ${esc(cap1(a.segment || ""))}${a.partner_name ? `. Served through ${esc(a.partner_name)}` : ""}</div>
+  <div class="kp"><div><b class="num">${L(o.value_lakh)}</b><span>deal value</span></div><div><b class="num">${L(o.margin_lakh)}</b><span>margin</span></div><div><b class="num">${Math.round(o.p_win * 100)}%</b><span>chance to win</span></div><div><b class="num">${L(o.ev_lakh)}</b><span>expected margin</span></div></div>
+  ${rolesFor(o)}
+  <div class="sec why"><div class="k"><span>Why this, why now</span><span>top reasons from the model</span></div>${rs.map(r => `<div><span>${esc(r.text)}</span><i style="width:${Math.max(12, Math.abs(r.contribution) / mx * 110)}px"></i></div>`).join("")}</div>
+  ${bom.length ? `<div class="sec"><div class="k"><span>Draft bill of materials</span><span>indicative list prices</span></div><table class="bom"><tr><th>Item</th><th class="r">Qty</th><th class="r">Unit</th><th class="r">Amount</th></tr>${bom.map(b => `<tr><td><span class="dot" style="background:${dcol(b.division)};margin-right:8px"></span>${esc(b.item)}</td><td class="r">${inr(b.qty)}</td><td class="r">₹${inr(b.unit_price)}</td><td class="r">₹${inr(b.qty * b.unit_price)}</td></tr>`).join("")}<tr class="tot"><td>Total before GST</td><td></td><td></td><td class="r">₹${inr(tot)}</td></tr></table>${(o.addons || []).length ? `<div class="sub" style="margin-top:6px">Optional add-ons to offer: ${o.addons.map(x => `${esc(x.item)} (${inr(x.qty)})`).join(", ")}</div>` : ""}</div>` : ""}
+  <div class="sec"><div class="k"><span>Owner and clock</span>${slaChip(o)}</div><div class="route">
+    <div><span>Owner</span><b>${esc(repName(owner(o)))}</b></div><div><span>Co-owners</span><b>${esc(co)}</b></div>
+    <div><span>Credit split</span><b>${esc(splitTxt(o.credit_split))}</b></div><div><span>Partner</span><b>${esc(o.partner ? repName(o.partner) : (a.partner_name || "Direct account"))}</b></div></div></div>
+  ${acts}
+  <div class="sec"><div class="k"><span>History</span><span>${esc(o.id)}</span></div><div class="hist">${hist.map(h => `<div><span>${esc(h.day)}</span><span><b>${esc(h.event)}</b>${h.by && h.by !== "SANGAM" ? `, ${esc(repName(h.by))}` : ""}</span></div>`).join("") || '<div><span></span><span>No activity yet.</span></div>'}</div></div>`;
+}
+
+/* ---------- ACCOUNT ---------- */
+function vAccount(){
+  const a = ACC[st.acct] || ACC[HERO?.account_id] || Object.values(ACC)[0];
+  if (!a) return '<div class="empty">No account.</div>';
+  const exm = (D.unify?.examples || []).find(e => e.account_id === a.id);
+  const ds = a.division_spend_lakh || {}; const tot = Object.values(ds).reduce((s, v) => s + v, 0) || 1;
+  const wallet = a.est_wallet_lakh || tot;
+  const opps = allOpps().filter(o => o.account_id === a.id && (o.id !== HERO?.id || st.signal));
+  const pan = a.gstin ? a.gstin.slice(2, 12) : "";
+  const Q = D.demo?.quiet_case, X = D.demo?.decoy_case;
+  const cases = [[HERO?.account_id, "Shree Infotech", "the signal"], [Q?.account_id, ACC[Q?.account_id]?.name, "partner-served"], [X?.account_id, ACC[X?.account_id]?.name, "signal, nothing raised"]].filter(c => c[0] && ACC[c[0]]);
+  let banner = "";
+  if (Q && a.id === Q.account_id) banner = `<div class="banner"><b>Partner first.</b> ${esc(Q.reason)}</div>`;
+  if (X && a.id === X.account_id) banner = `<div class="banner"><b>It stayed quiet.</b> ${esc(X.signal)} (${esc(isoDay(X.day))}). ${esc(X.why)}</div>`;
+  const sorted = Object.values(ACC).sort((x, y) => x.name.localeCompare(y.name));
+  return `<div class="dayhd"><div><div class="h2">One account, every division</div><div class="sub">Merged from each division's own customer records, keyed on GSTIN and PAN.</div></div>
+  <div class="cases">${cases.map(c => `<button class="btn${c[0] === a.id ? " pri" : ""}" data-acct="${c[0]}">${esc(c[1])}<small>${esc(c[2])}</small></button>`).join("")}<select id="pick" aria-label="Open any account">${sorted.map(x => `<option value="${x.id}"${x.id === a.id ? " selected" : ""}>${esc(x.name)}, ${esc(x.city)}</option>`).join("")}</select></div></div>
+  ${banner}
+  <div class="acc"><div class="panel card id"><div class="k">${esc(a.id)}</div><div class="t">${esc(a.name)}</div><div class="sub">${esc(cap1(a.segment || ""))}, ${esc(a.city || "")}, ${esc(a.region || "")}</div>
+    <div class="idrows"><div><span>GSTIN</span><b>${esc(a.gstin || "")}</b></div><div><span>PAN</span><b>${esc(pan)}</b></div><div><span>Primary owner</span><b>${esc(repName(a.primary_owner))}</b></div><div><span>Partner</span><b>${esc(a.partner_name || "Direct")}</b></div></div>
+    ${exm ? `<div class="merged"><div class="k" style="margin-bottom:6px">Merged from ${exm.variants.length} division records</div>${exm.variants.map(v => `<div><span class="dot" style="background:${dcol(v.division)}"></span><span><b>${esc(v.name)}</b><small>${esc(dname(v.division))}, ${esc(v.city || "")}, GSTIN ${esc(v.gstin || "missing")}</small></span><span class="m">${esc(({gstin:"GSTIN", pan:"PAN", "name+city":"Name and city"})[v.method] || v.method || "GSTIN")}</span></div>`).join("")}</div>` : ""}
+    <div class="sec wallet"><div class="k"><span>Share of wallet, last 12 months</span><span>${Math.round(a.share_pct ?? (tot / wallet * 100))}%</span></div>
+      <div class="bar">${Object.entries(ds).map(([d, v]) => `<i style="width:${v / wallet * 100}%;background:${dcol(d)}"></i>`).join("")}</div>
+      <div class="lg">${Object.entries(ds).map(([d, v]) => `<span><span class="dot" style="background:${dcol(d)}"></span>${esc(dname(d))} ${L(v)}</span>`).join("")}<span><span class="dot" style="background:var(--line)"></span>Elsewhere ${L(Math.max(0, wallet - tot))}</span></div></div>
+    ${(a.signals || []).length ? `<div class="sec sigl"><div class="k">Business signals</div>${a.signals.slice(-5).reverse().map(s => `<div><span>${esc(s.month)}</span><span>${esc(s.text)}</span></div>`).join("")}</div>` : ""}
+  </div>
+  <div><div class="panel card"><div class="k" style="margin-bottom:12px">Solution recipes: how much of each this account already buys from CNL</div><div class="rgrid">${(a.recipes || []).map(r => {
+      const hot = opps.find(o => o.recipe && recipeName(o.recipe) === recipeName(r.recipe));
+      return `<div class="rc${hot ? " hot" : ""}"><div class="n"><span>${esc(recipeName(r.recipe))}</span><span>${Math.round(r.coverage * 100)}%</span></div><div class="cv"><i style="width:${r.coverage * 100}%"></i></div><div class="roles">${roleRows(r.recipe, r.owned).filter(x => x.core).map(roleChip).join("")}</div></div>`; }).join("")}</div></div>
+    <div class="reg" style="margin-top:18px"><div class="panel card"><div class="k" style="margin-bottom:6px">Purchases from CNL, last 12 months</div><table class="tl">${(a.timeline || []).slice().reverse().slice(0, 9).map(t => `<tr><td class="m">${esc(t.month)}</td><td><span class="dot" style="background:${dcol(t.division)};margin-right:8px"></span>${esc(catName(t.category))}</td><td class="r">${inr(t.qty)}</td><td class="r">${L(t.value_lakh)}</td></tr>`).join("")}</table></div>
+    <div class="panel card"><div class="k" style="margin-bottom:6px">Open opportunities</div>${opps.map(o => `<div class="esc" style="grid-template-columns:1fr auto"><span><b>${esc(o.title)}</b><small>${esc(repName(owner(o)))}, ${L(o.value_lakh)}</small></span>${slaChip(o)}</div>`).join("") || '<div class="sub">None open.</div>'}</div></div>
+  </div></div>`;
+}
+
+/* ---------- REGION ---------- */
+function regionOpps(){ const reg = REPS[HEAD_NAME]?.region || D.head?.region || "West"; return allOpps().filter(o => (REPS[owner(o)]?.region || REPS[repName(owner(o))]?.region) === reg).filter(o => o.id !== HERO?.id || st.signal); }
+function vHead(){
+  const k = D.head?.kpis || {};
+  const ro = regionOpps();
+  const late = ro.filter(o => ["reminder","escalated","reassigned"].includes(slaState(o))).sort((a, b) => age(b) - age(a));
+  const escN = ro.filter(o => ["escalated","reassigned"].includes(slaState(o))).length;
+  const live = allOpps().filter(o => st.over[o.id]?.status).reduce((s, o) => s + (["accepted","quoted"].includes(stat(o)) ? o.value_lakh : 0), 0);
+  const fun = D.head?.funnel || [];
+  const fmx = Math.max(...fun.map(f => f.n), 1);
+  return `<div class="dayhd"><div><div class="h2">Region ${esc(D.head?.region || "West")}, ${esc(HEAD_NAME)}</div><div class="sub">Every opportunity has an owner and a clock. Silence escalates on its own.</div></div></div>
+  <div class="panel kpis"><div><b class="num">${inr(k.signals_30d)}</b><span>signals in 30 days</span></div><div><b class="num">${inr(k.opportunities_open)}</b><span>open opportunities</span></div><div><b class="num g">₹${inr((k.pipeline_cr || 0) + live / 100, 2)} Cr</b><span>open pipeline</span></div><div><b class="num">${Math.round(k.recurring_attach_pct || 0)}%</b><span>deals with AMC or SaaS</span></div><div><b class="num c">${escN}</b><span>with the sales head now</span></div></div>
+  <div class="reg"><div class="panel card"><div class="k" style="display:flex;justify-content:space-between"><span>Escalation queue: nobody has acted</span><span>${late.length} late</span></div>
+    ${late.slice(0, 8).map(o => { const a = ACC[o.account_id] || {}; return `<div class="esc"><span><b>${esc(a.name || o.account_id)}</b><small>${esc(o.title)}</small></span><span><b>${esc(repName(owner(o)))}</b><small>${o.id === HERO?.id ? st.day : age(o)} days, no action</small></span><span>${slaChip(o)}</span><span class="b2"><button class="btn" data-nudge="${o.id}">Nudge</button><button class="btn" data-reassign="${o.id}">Reassign</button></span></div>`; }).join("") || '<div class="sub" style="padding:14px 0">No one is late. Press +1 day to see the clock run.</div>'}
+    <div class="k" style="margin-top:18px">Overlaps merged this week</div><div class="merge">${(D.head?.merges || []).slice(0, 3).map(m => `<div>${esc(ACC[m.account_id]?.name || m.account_id)}: ${esc(recipeName(m.recipe))}<small>${(m.merged_ids || []).length} division opportunities became one, co-owners ${esc((m.co_owners || []).map(repName).join(", "))}</small></div>`).join("") || '<div class="sub">None.</div>'}</div>
+  </div>
+  <div><div class="panel card"><div class="k">From signal to revenue, this quarter</div><div class="fun">${fun.map(f => `<div><span>${esc(cap1(f.stage))}</span><i style="width:${Math.max(4, f.n / fmx * 100)}%"></i><b>${inr(f.n)}</b></div>`).join("")}</div>
+    <div class="cap"><span>Opportunities per rep per day</span><input type="range" min="5" max="20" value="${st.cap}" id="cap"><b>${st.cap}</b></div></div>
+    <div class="panel card" style="margin-top:18px"><table class="reps"><tr><th>Rep</th><th class="r">Open</th><th class="r">Accepted</th><th class="r">Won</th><th class="r">Late</th></tr>${(D.head?.rep_stats || []).slice(0, 8).map(r => { const lateN = ro.filter(o => repName(owner(o)) === repName(r.rep) && ["escalated","reassigned"].includes(slaState(o))).length; return `<tr><td>${esc(repName(r.rep))}</td><td class="r">${inr(r.open)}</td><td class="r">${Math.round(r.accepted_pct)}%</td><td class="r">${L(r.won_lakh)}</td><td class="r${lateN ? " c" : ""}">${lateN}</td></tr>`; }).join("")}</table></div></div></div>`;
+}
+
+/* ---------- ENGINE ---------- */
+function vEngine(){
+  const b = D.backtest || {}; const m = b.metrics || {}; const u = D.unify || {};
+  const rows = [["SANGAM", "three detectors, ranked by EV", m.model, 1], ["Co-purchase rules", "bought together before", m.co_purchase], ["Popularity", "best sellers they lack", m.popularity]].filter(r => r[2]).sort((a, b) => b[2].precision_at_10 - a[2].precision_at_10);
+  const mx = Math.max(...rows.map(r => r[2].precision_at_10), 1e-6);
+  const cal = b.calibration_bins || [];
+  const cw = 300, ch = 220, top = Math.max(0.05, Math.ceil(Math.max(...cal.map(c => Math.max(c.p_pred, c.p_obs)), 0.05) * 20) / 20);
+  const X = v => 20 + v / top * cw, Y = v => 10 + ch - v / top * ch;
+  const pts = cal.map(c => `${X(c.p_pred)},${Y(c.p_obs)}`).join(" ");
+  return `<div class="dayhd"><div><div class="h2">How we know the list is worth reading</div><div class="sub">Backtest on months the model never saw, against the rules of thumb sales uses today.</div></div></div>
+  <div class="eng"><div class="panel card"><div class="k">Precision of each rep's top-10 list: share bought within 90 days</div>
+    ${rows.map(r => `<div class="hb${r[3] ? " me" : ""}"><span><b>${r[0]}</b><small>${r[1]}</small></span><span class="t"><i style="width:${r[2].precision_at_10 / mx * 300}px"></i><span>${Math.round(r[2].precision_at_10 * 100)}%</span></span></div>`).join("")}
+    ${m.model ? `<div class="mets"><div><b class="num">${Math.round(m.model.recall_at_20 * 100)}%</b><span>recall in top 20, vs ${Math.round(m.popularity.recall_at_20 * 100)}% popularity</span></div><div><b class="num">${Math.round(m.model.solution_hit * 100)}%</b><span>flagged solution gaps that bought a missing role, vs ${Math.round(m.popularity.solution_hit * 100)}%</span></div><div><b class="num">±${Number(m.model.calibration_error_pts).toFixed(1)}</b><span>points calibration error (popularity ±${Number(m.popularity.calibration_error_pts).toFixed(1)})</span></div><div><b class="num">${L(m.model.captured_value_lakh)}</b><span>test purchases on the lists per run, vs ${L(m.co_purchase.captured_value_lakh)}</span></div></div>` : ""}
+    <div class="k" style="margin-top:20px">Time split, 36 months</div>
+    <div class="split"><div style="flex:24;background:var(--river2);color:#fff">Train, months 1 to 24</div><div style="flex:6;background:#7E949D;color:#fff">Tune 25 to 30</div><div style="flex:6;background:var(--gold);color:var(--gold-ink)">Test 31 to 36</div></div>
+    <div class="caveat">Synthetic data. These numbers prove the pipeline and the measurement run end to end. The real numbers come from a four-week backtest on CNL's own records.</div></div>
+  <div><div class="panel card"><div class="k">Calibration: predicted chance against what actually happened</div>
+    <svg width="340" height="250" style="margin-top:10px"><rect x="20" y="10" width="${cw}" height="${ch}" fill="#F7F8F5" stroke="#DCE1DB"/><line x1="20" y1="${10 + ch}" x2="${20 + cw}" y2="10" stroke="#9AA9AE" stroke-dasharray="4 5"/><polyline points="${pts}" fill="none" stroke="#E9B23F" stroke-width="3"/>${cal.map(c => `<circle cx="${X(c.p_pred)}" cy="${Y(c.p_obs)}" r="4.5" fill="#0C1F2B"/>`).join("")}<text x="20" y="246" font-size="11.5" fill="#6F838B" font-weight="600">predicted chance, 0 to ${Math.round(top * 100)}%; dots = observed, 10 bins of ${inr(cal[0]?.n || 0)}</text></svg></div>
+  <div class="panel card law" style="margin-top:18px"><div class="k" style="margin-bottom:4px">Who decides what</div>
+    <div><b>Model</b><span>Scores and explains. Never sends, prices or assigns on its own.</span></div>
+    <div><b>Rules</b><span>Routing, partner-first, deal registration, escalation clocks. Written down, auditable.</span></div>
+    <div><b>People</b><span>Accept, quote, or Not now with a reason. Reasons retrain the model monthly.</span></div>
+    <div><b>Unify</b><span>${inr(u.raw_records)} division records became ${inr(u.unified_accounts)} accounts (true count ${inr(u.true_accounts || 2000)}). Pairwise precision ${u.precision}%, recall ${u.recall}%. ${inr(u.review_queue)} records sent to a person, never auto-merged.</span></div></div></div></div>`;
+}
+
+/* ---------- SHELL ---------- */
+function render(){
+  if (!D) return;
+  document.querySelectorAll("#tabs button").forEach(b => b.classList.toggle("on", b.dataset.view === st.view));
+  const head = st.view === "head";
+  const p = head ? REPS[HEAD_NAME] || {name: HEAD_NAME} : REPS[REP_NAME] || {name: REP_NAME};
+  $("#who").innerHTML = `<span class="av">${esc((p.name || "").split(" ").map(w => w[0]).join("").slice(0, 2))}</span><span><b>${esc(p.name)}</b><span>${head ? "Sales head, " + esc(p.region || "West") : esc(dname(p.division)) + ", " + esc(p.city || "")}</span></span>`;
+  $("#today").innerHTML = `<b>${dayLabel(st.day)} 2026</b>${st.day ? `day +${st.day}` : "today"}`;
+  $("#btnSignal").disabled = st.signal;
+  const v = {rep: vRep, account: vAccount, head: vHead, engine: vEngine}[st.view] || vRep;
+  $("#main").innerHTML = v();
+  st.justAdded = null;
+}
+function toast(t){ const el = $("#toast"); el.textContent = t; el.classList.add("on"); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove("on"), 2600); }
+function go(view){ st.view = view; save(); render(); }
+
+function playSignal(){
+  if (st.signal || !HERO) return;
+  const ev = D.demo?.signal_event || {};
+  const a = ACC[HERO.account_id] || {};
+  const missing = (a.recipes || []).find(r => recipeName(r.recipe) === recipeName(HERO.recipe))?.missing || [];
+  const steps = [
+    ["Unify", `Matched to ${a.name} by GSTIN ${a.gstin ? a.gstin.slice(0, 2) + "…" + a.gstin.slice(-3) : ""}`],
+    ["Detect", `${recipeName(HERO.recipe)} recipe, ${missing.length} roles missing, chance to win ${Math.round(HERO.p_win * 100)}%`],
+    ["Route", `Owner ${repName(HERO.owner)}${(HERO.co_owners || []).length ? `, co-owners ${(HERO.co_owners || []).map(repName).join(", ")}` : ""}`],
+    ["Clock", "48 hours to act, then reminder, sales head, reassign"]
+  ];
+  const box = $("#sigbox");
+  box.innerHTML = `<div class="k">New signal, picked up overnight${ev.day ? ` (${esc(isoDay(ev.day))})` : ""}</div><div class="tx">${esc(ev.text || "Shree Infotech won a tender for twelve school computer labs.")}</div><div class="src">${esc(ev.source || "GST e-invoice and public tender portal, synthetic")}</div><ol>${steps.map(s => `<li><i></i><span>${s[0]}<small>${esc(s[1])}</small></span></li>`).join("")}</ol>`;
+  box.classList.add("on");
+  if (st.view !== "rep") go("rep");
+  const lis = box.querySelectorAll("li");
+  lis.forEach((li, i) => setTimeout(() => li.classList.add("on"), 700 + i * 650));
+  setTimeout(() => { st.signal = true; st.sel = HERO.id; st.justAdded = HERO.id; save(); render(); }, 700 + steps.length * 650);
+  setTimeout(() => box.classList.remove("on"), 700 + steps.length * 650 + 2600);
+}
+function quoteModal(o){
+  const a = ACC[o.account_id] || {}; const bom = o.bom || []; const tot = bom.reduce((t, b) => t + b.qty * b.unit_price, 0);
+  $("#modal").innerHTML = `<div class="doc"><div class="hd"><div><div class="k">Draft quote, not sent</div><div class="t">${esc(a.name || "")}: ${esc(o.title)}</div><div class="sub">${esc(a.city || "")}, GSTIN ${esc(a.gstin || "")}</div></div><button class="btn" data-close>Close</button></div>
+  <table class="bom" style="margin-top:16px"><tr><th>Item</th><th class="r">Qty</th><th class="r">Unit</th><th class="r">Amount</th></tr>${bom.map(b => `<tr><td>${esc(b.item)}</td><td class="r">${inr(b.qty)}</td><td class="r">₹${inr(b.unit_price)}</td><td class="r">₹${inr(b.qty * b.unit_price)}</td></tr>`).join("")}<tr><td>GST at 18%</td><td></td><td></td><td class="r">₹${inr(tot * 0.18)}</td></tr><tr class="tot"><td>Total</td><td></td><td></td><td class="r">₹${inr(tot * 1.18)}</td></tr></table>
+  <div class="note">Drafted by SANGAM from list prices for ${esc(repName(owner(o)))}. Nothing goes to the customer until Priya edits and sends it from the CRM. Deal registration checked with the OEM programme.</div>
+  <div class="acts"><button class="btn pri" data-quoted="${o.id}">Save as quoted</button><button class="btn" data-close>Keep editing later</button></div></div>`;
+  $("#modal").classList.add("on");
+}
+
+document.addEventListener("click", e => {
+  const t = e.target.closest("button,[data-sel]"); if (!t) return;
+  if (t.dataset.view) return go(t.dataset.view);
+  if (t.dataset.sel) { st.sel = t.dataset.sel; save(); return render(); }
+  if (t.dataset.acct) { st.acct = t.dataset.acct; return go("account"); }
+  if (t.dataset.close !== undefined) return $("#modal").classList.remove("on");
+  if (t.dataset.quoted) { $("#modal").classList.remove("on"); toast("Saved as quoted. The clock now tracks the quote."); return setStatus(t.dataset.quoted, "quoted", REP_NAME, "Quote drafted and saved"); }
+  if (t.dataset.nudge) { log(t.dataset.nudge, "Nudged by sales head", HEAD_NAME); save(); return toast("Reminder sent on WhatsApp and CRM."); }
+  if (t.dataset.reassign) {
+    const o = opp(t.dataset.reassign); const cur = REPS[repName(owner(o))] || {};
+    const next = (D.reps || []).find(r => r.role !== "head" && r.division === cur.division && r.region === cur.region && r.name !== cur.name) || (D.reps || []).find(r => r.role !== "head" && r.name !== cur.name);
+    st.over[o.id] = Object.assign(st.over[o.id] || {}, {owner: next.name, status: "assigned"}); log(o.id, `Reassigned to ${next.name}`, HEAD_NAME);
+    if (o.id === HERO?.id) st.day = 0;
+    save(); render(); return toast(`Reassigned to ${next.name}. A fresh 48-hour clock started.`);
+  }
+  const o = opp(st.sel);
+  if (t.dataset.act === "accept") { toast("Accepted. Co-owners notified, 60/40 credit recorded."); return setStatus(o.id, "accepted", REP_NAME, "Accepted"); }
+  if (t.dataset.act === "quote") return quoteModal(o);
+  if (t.dataset.act === "nn") { const n = $("#nn"); n.hidden = !n.hidden; return; }
+  if (t.dataset.act === "won") { toast("Won. Credit split posted, outcome feeds next month's retraining."); return setStatus(o.id, "won", REP_NAME, "Won"); }
+  if (t.dataset.act === "lost") return setStatus(o.id, "lost", REP_NAME, "Lost");
+  if (t.dataset.nn) { st.over[o.id] = Object.assign(st.over[o.id] || {}, {status: "not_now", reason: t.dataset.nn}); log(o.id, `Not now: ${t.dataset.nn}`, REP_NAME); save(); render(); return toast("Logged. The reason trains next month's model."); }
+});
+document.addEventListener("input", e => { if (e.target.id === "cap") { st.cap = +e.target.value; save(); render(); } });
+document.addEventListener("change", e => { if (e.target.id === "pick") { st.acct = e.target.value; save(); render(); } });
+$("#btnSignal").onclick = playSignal;
+$("#btnDay").onclick = () => { st.day += 1; save(); render(); toast(`Clock moved to ${dayLabel(st.day)}.`); };
+$("#btnReset").onclick = () => { if (confirm("Reset the demo to the start of the day?")) { localStorage.removeItem(KEY); st = fresh(); render(); } };
+document.addEventListener("keydown", e => {
+  if (e.target.matches("input,select,textarea") || e.metaKey || e.ctrlKey || e.altKey) return;
+  const k = e.key.toLowerCase();
+  if (k === "s") playSignal(); else if (k === "d") $("#btnDay").click(); else if (k === "r") $("#btnReset").click();
+  else if (k === "escape") $("#modal").classList.remove("on");
+  else if ("1234".includes(k)) go(["rep","account","head","engine"][+k - 1]);
+});
+const hv = location.hash.replace("#", ""); if (["rep","account","head","engine"].includes(hv)) st.view = hv;
+// Screenshot presets (do not touch the saved demo state): index.html?preset=rep&day=0&accept=1
+const Q = new URLSearchParams(location.search);
+if (Q.get("preset")) {
+  st = fresh(); st.view = Q.get("preset"); st.signal = Q.get("signal") !== "0"; st.day = +(Q.get("day") || 0);
+  if (HERO) st.sel = HERO.id;
+  if (Q.get("accept") && HERO) { st.over[HERO.id] = {status: "accepted"}; st.hist[HERO.id] = [{day: dayLabel(0), event: "Accepted", by: REP_NAME}]; }
+  if (Q.get("acct")) st.acct = Q.get("acct");
+  save = () => {};
+}
+render();
+</script>
+</body>
+</html>
